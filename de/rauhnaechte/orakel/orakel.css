@@ -132,5 +132,12 @@ html,body{overflow-y:auto;overflow-x:hidden}
 body:has(.stage:not([data-phase="deck"]))>.journal-on-start{display:none}
 @media(max-width:700px){.journal-on-start{width:calc(100% - 36px);margin:24px auto 36px}}
 
-/* Give all navigation links room on small screens. */
-@media(max-width:600px){.top{flex-wrap:wrap;row-gap:2px}.top-actions{width:100%;flex-wrap:wrap;gap:4px}.top-actions>.pill{padding:8px 10px;font-size:12px}}
+/* Keep the phone toolbar on one line with compact navigation. */
+@media(max-width:600px){
+.top{flex-wrap:nowrap;gap:6px;padding-inline:10px}
+.top-actions{width:auto;flex-wrap:nowrap;gap:4px}
+.top-actions>.pill{padding:8px;font-size:12px;white-space:nowrap;min-height:44px}
+.brand{gap:0;flex-shrink:0}.brand span{display:none}.brand img{width:30px;height:30px}
+.language-switch{gap:0}.language-switch a{min-width:28px}
+}
+@media(max-width:360px){.top{padding-inline:6px;gap:4px}.top-actions{gap:3px}.top-actions>.pill{padding-inline:6px}.brand img{width:26px;height:26px}.language-switch a{min-width:25px}}
