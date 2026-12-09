@@ -44,11 +44,11 @@ transition:transform var(--dur) var(--ease),opacity .35s ease,filter .35s ease;t
 .stage:not([data-phase="deck"]) .hit{display:none}
 .dock{grid-row:3;display:grid;justify-items:center;gap:10px;padding:10px 18px max(18px,env(safe-area-inset-bottom));text-align:center;transition:opacity .35s ease}
 .stage[data-phase="reveal"] .dock{opacity:0;pointer-events:none}
-.steps{display:flex;gap:18px;margin:0;padding:0;list-style:none;font-size:11px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:#42554e99}
+.steps{display:flex;gap:18px;margin:0;padding:0;list-style:none;font-size:11px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:#96616E}
 .steps li{display:flex;align-items:center;gap:7px}
 .steps li::before{content:"";width:6px;height:6px;border-radius:50%;border:1px solid currentColor}
-.steps li.on{color:var(--teal)}.steps li.on::before{background:currentColor}
-.steps li.done{color:var(--soft)}.steps li.done::before{background:currentColor;opacity:.5}
+.steps li.on{color:#783448}.steps li.on::before{background:currentColor}
+.steps li.done{color:#895063}.steps li.done::before{background:currentColor;opacity:.5}
 .say{margin:0;min-height:44px;font-size:16px;line-height:1.45;color:var(--ink);text-wrap:balance}
 .say small{display:block;font-size:13px;color:var(--soft)}
 .actions{display:flex;flex-wrap:nowrap;justify-content:center;gap:10px;min-height:48px}
