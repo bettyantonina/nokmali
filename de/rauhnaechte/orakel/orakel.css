@@ -145,3 +145,6 @@ body:has(.stage:not([data-phase="deck"]))>.journal-on-start{display:none}
 .language-switch{gap:0;font-size:12px}.language-switch a{min-width:22px;min-height:44px}
 }
 @media(max-width:360px){.top{padding-inline:6px;gap:4px}.top-actions{gap:4px}.brand{font-size:17px;gap:3px}.brand img{width:24px;height:24px}#toJournal::before,.top-actions>.language-switch::before{margin-right:4px}.language-switch a{min-width:20px}}
+
+/* Keep the mobile journal invitation to its link only. */
+@media(max-width:700px){.journal-invitation h2,.journal-invitation p,.journal-start-link{display:none}}
