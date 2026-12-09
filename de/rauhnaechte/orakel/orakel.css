@@ -134,3 +134,6 @@ body:has(.stage:not([data-phase="deck"]))>.journal-on-start{display:none}
 
 /* Give all navigation links room on small screens. */
 @media(max-width:600px){.top{flex-wrap:wrap;row-gap:2px}.top-actions{width:100%;flex-wrap:wrap;gap:4px}.top-actions>.pill{padding:8px 10px;font-size:12px}}
+
+/* Two extra lines of breathing room below the phone toolbar. */
+@media(max-width:700px){.intro{padding-top:56px}}
