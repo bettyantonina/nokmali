@@ -116,6 +116,7 @@
 
   function setPhase(p) {
     phase = p; stage.dataset.phase = p;
+    if (p !== "deck") window.scrollTo(0, 0);
     const step = p === "deck" ? "deck" : p === "reveal" ? "reveal" : "choose";
     const seq = ["deck", "choose", "reveal"];
     document.querySelectorAll("#steps li").forEach((li) => {

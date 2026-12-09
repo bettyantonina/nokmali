@@ -123,3 +123,11 @@ transition:transform var(--dur) var(--ease),opacity .35s ease,filter .35s ease;t
 .journal-invitation .journal-language{margin-top:-8px;margin-bottom:20px;font-size:14px}
 .journal-invitation .journal-link{max-width:100%;text-align:center;white-space:normal}
 @media(max-width:700px){.journal-invitation{margin:40px 2px 0;padding-top:28px}.journal-invitation h2{font-size:24px}.journal-invitation .journal-link{width:100%;padding-inline:16px}}
+
+/* The free draw keeps its full screen; the journal is also available below it. */
+html,body{overflow-y:auto;overflow-x:hidden}
+.stage{position:relative;inset:auto;height:100dvh}
+.journal-start-link{font-size:13px;line-height:1.5;text-underline-offset:4px;color:var(--soft)}
+.journal-on-start{width:min(calc(100% - 48px),600px);margin:24px auto 48px;padding-top:28px;scroll-margin-top:24px}
+body:has(.stage:not([data-phase="deck"]))>.journal-on-start{display:none}
+@media(max-width:700px){.journal-on-start{width:calc(100% - 36px);margin:24px auto 36px}}
