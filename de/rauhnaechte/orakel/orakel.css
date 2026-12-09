@@ -132,12 +132,16 @@ html,body{overflow-y:auto;overflow-x:hidden}
 body:has(.stage:not([data-phase="deck"]))>.journal-on-start{display:none}
 @media(max-width:700px){.journal-on-start{width:calc(100% - 36px);margin:24px auto 36px}}
 
-/* Keep the phone toolbar on one line with compact navigation. */
+/* A single editorial navigation line on phones. */
+.nav-label-short{display:none}
 @media(max-width:600px){
 .top{flex-wrap:nowrap;gap:6px;padding-inline:10px}
-.top-actions{width:auto;flex-wrap:nowrap;gap:4px}
-.top-actions>.pill{padding:8px;font-size:12px;white-space:nowrap;min-height:44px}
-.brand{gap:0;flex-shrink:0}.brand span{display:none}.brand img{width:30px;height:30px}
-.language-switch{gap:0}.language-switch a{min-width:28px}
+.top-actions{width:auto;flex-wrap:nowrap;gap:6px}
+.top-actions>.pill{border:0;border-radius:0;background:none;padding:0;min-height:44px;font-size:12px;white-space:nowrap;gap:0}
+.top-actions>.pill:hover{background:none}
+.brand{gap:4px;flex-shrink:0;font-size:18px}.brand span{display:inline}.brand img{width:26px;height:26px}
+.nav-label-full{display:none}.nav-label-short{display:inline}
+#toJournal::before,.top-actions>.language-switch::before{content:"·";margin-right:6px;color:var(--soft)}
+.language-switch{gap:0;font-size:12px}.language-switch a{min-width:22px;min-height:44px}
 }
-@media(max-width:360px){.top{padding-inline:6px;gap:4px}.top-actions{gap:3px}.top-actions>.pill{padding-inline:6px}.brand img{width:26px;height:26px}.language-switch a{min-width:25px}}
+@media(max-width:360px){.top{padding-inline:6px;gap:4px}.top-actions{gap:4px}.brand{font-size:17px;gap:3px}.brand img{width:24px;height:24px}#toJournal::before,.top-actions>.language-switch::before{margin-right:4px}.language-switch a{min-width:20px}}
