@@ -146,8 +146,8 @@ window.oracleDeck = {
       "title": "Reise",
       "image": "./art/cards/reise.webp?v=cb1d4b3f05",
       "fullDesign": true,
-      "meaning": "",
-      "intention": "",
+      "meaning": "Wenn wir eine Reise planen, haben wir meistens ein Ziel vor Augen. Wir überlegen, wohin wir möchten, was wir erleben wollen und wie wir dorthin kommen. Auch in unserem Leben orientieren wir uns häufig an bestimmten Zielen, Vorstellungen und Wünschen. Wir möchten irgendwo ankommen, etwas erreichen oder endlich dort sein, wo wir glauben, hingehören zu müssen.\n\nDoch was passiert eigentlich auf dem Weg dorthin?\n\nManchmal sind wir so sehr mit unserem Ziel beschäftigt, dass wir kaum wahrnehmen, was uns unterwegs begegnet. Die kleinen Umwege, überraschenden Begegnungen, Veränderungen und Erfahrungen, die wir vielleicht nie gemacht hätten, wenn alles genau nach Plan verlaufen wäre.\n\nDenke einmal an eine Reise zurück, die dir besonders in Erinnerung geblieben ist. Sind es wirklich nur die Orte, an denen du angekommen bist? Oder vielleicht auch die Menschen, denen du begegnet bist, die unerwarteten Momente und die Dinge, die du unterwegs über dich selbst erfahren hast?\n\nAuch unsere persönliche Reise verläuft selten geradlinig. Manchmal ändern wir die Richtung, machen eine Pause, verirren uns oder entdecken, dass wir eigentlich ganz woanders hinmöchten.\n\nDenn das Leben findet nicht erst statt, wenn wir angekommen sind. Es passiert die ganze Zeit, mitten auf unserer Reise.",
+      "intention": "Genieße deine Reise, ohne nur auf das Ziel zu schauen.",
       "promptLabel": "Impuls",
       "originalImage": "../../../orakelkarten/Reise.png",
       "thumbnail": "./art/cards/reise-thumb.webp?v=0ec8fe80e8"
