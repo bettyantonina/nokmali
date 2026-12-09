@@ -131,3 +131,6 @@ html,body{overflow-y:auto;overflow-x:hidden}
 .journal-on-start{width:min(calc(100% - 48px),600px);margin:24px auto 48px;padding-top:28px;scroll-margin-top:24px}
 body:has(.stage:not([data-phase="deck"]))>.journal-on-start{display:none}
 @media(max-width:700px){.journal-on-start{width:calc(100% - 36px);margin:24px auto 36px}}
+
+/* Give all navigation links room on small screens. */
+@media(max-width:600px){.top{flex-wrap:wrap;row-gap:2px}.top-actions{width:100%;flex-wrap:wrap;gap:4px}.top-actions>.pill{padding:8px 10px;font-size:12px}}
