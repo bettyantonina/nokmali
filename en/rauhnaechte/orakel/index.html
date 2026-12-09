@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Draw your card · Rauhnächte | Nokmali</title>
+  <meta name="description" content="Draw your card for the day, week or month — at your own pace.">
+  <meta name="theme-color" content="#E7ECE9">
+  <link rel="preload" as="image" href="/de/rauhnaechte/orakel/art/cards/cover.webp" fetchpriority="high">
+  <link rel="alternate" hreflang="de" href="https://nokmali.com/de/rauhnaechte/orakel/">
+  <link rel="alternate" hreflang="en" href="https://nokmali.com/en/rauhnaechte/orakel/">
+  <link rel="canonical" href="https://nokmali.com/en/rauhnaechte/orakel/">
+  <link rel="icon" href="../../../favicon.ico">
+  <link rel="stylesheet" href="/de/rauhnaechte/orakel/orakel.css?v=30">
+  <script src="./cards.js?v=1" defer></script>
+  <script src="/de/rauhnaechte/orakel/orakel.js?v=29" defer></script>
+  <script src="/de/rauhnaechte/journal-analytics.js?v=2" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#hit">Skip to the deck</a>
+<main class="stage" id="stage" data-phase="deck">
+<header class="top" data-screen-label="Oracle">
+<a class="brand" href="/index.html" aria-label="Nokmali home"><img src="../../../art/nokmali-bowl-logo.png" alt=""><span>Nokmali</span></a>
+<div class="top-actions"><button class="pill" id="restart" type="button" hidden>← Start again</button>
+<a class="pill" id="toMed" href="/meditations/">Meditations</a>
+<nav class="language-switch" aria-label="Language"><a href="/de/rauhnaechte/orakel/" lang="de" hreflang="de" aria-label="Deutsch">DE</a><span aria-hidden="true">/</span><a href="/en/rauhnaechte/orakel/" lang="en" hreflang="en" aria-current="page" aria-label="English">EN</a></nav></div>
+</header>
+<div class="table" id="table">
+<div class="inner" id="inner">
+<div class="intro" id="intro">
+<p class="eyebrow">Your Rauhnächte · Oracle</p>
+<h1>Draw your card</h1>
+<p class="copy">For a day, a week or a month — you decide. Take a breath. Settle into yourself. Follow your intuition.</p>
+</div>
+<button class="hit" id="hit" type="button" aria-label="Card deck. Press and hold to shuffle" aria-describedby="say"></button>
+</div>
+</div>
+<div class="dock" id="dock">
+<ol class="steps" id="steps" aria-hidden="true"><li data-s="deck">Shuffle</li><li data-s="choose">Choose</li><li data-s="reveal">Read</li></ol>
+<p class="say" id="say" role="status" aria-live="polite"></p>
+<div class="actions" id="actions"><button class="pill" id="browse-deck" type="button" aria-haspopup="dialog">Browse all cards</button></div>
+</div>
+<section class="reading" id="reading" hidden aria-labelledby="rTitle">
+<div class="slot" id="slot"><div class="flip" id="flip"><div class="face back"></div><div class="face front"><img id="rImg" alt=""></div></div></div>
+<button class="cue" id="cue" type="button">Read<span aria-hidden="true">↓</span></button>
+<article class="panel" id="panel" tabindex="-1">
+<p class="eyebrow">Your card</p>
+<h2 id="rTitle"></h2>
+<div class="text" id="rText" tabindex="0" aria-label="Card description"></div>
+<div class="impulse" id="rImpulse"><p class="eyebrow" id="rLabel">Reflection</p><p id="rIntention"></p></div>
+<div class="actions"><button class="btn" id="again" type="button">Draw another card ↻</button><button class="btn ghost" id="save-card" type="button" disabled>Save or share image</button><a class="btn ghost" id="download-card" hidden>Download image</a></div>
+<p class="save-status" id="save-status" role="status"></p></article>
+</section>
+</main>
+<dialog class="gallery-dialog" id="deck-gallery" aria-labelledby="gallery-title"><div class="gallery-header"><h2 id="gallery-title">All oracle cards</h2><button class="pill" id="close-gallery" type="button">Close</button></div><div class="gallery-grid" id="gallery-grid"></div></dialog><noscript>Please enable JavaScript to draw a card.</noscript>
+</body>
+</html>

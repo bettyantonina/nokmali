@@ -105,3 +105,12 @@ transition:transform var(--dur) var(--ease),opacity .35s ease,filter .35s ease;t
 
 /* The settled table has no drag gesture: tolerate natural finger movement. */
 .stage[data-phase="choose"] .card{touch-action:none}
+
+/* Keep the language choice available in every phase. */
+.top-actions{display:flex;align-items:center;justify-content:flex-end;gap:12px;min-width:0}
+.language-switch{display:flex;align-items:center;gap:4px;flex-shrink:0;color:var(--soft);font-size:13px}
+.language-switch a{display:inline-flex;align-items:center;justify-content:center;min-width:32px;min-height:44px;color:var(--soft);text-decoration:none;border-radius:4px}
+.language-switch a[aria-current="page"]{color:var(--teal);font-weight:600;text-decoration:underline;text-underline-offset:5px}
+.language-switch a:hover{color:var(--teal)}
+.language-switch a:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+@media(max-width:420px){.top{gap:6px;padding-inline:10px}.top-actions{gap:4px}.top-actions>.pill{padding:8px 10px;font-size:12px}.brand{gap:5px;font-size:19px}.language-switch{gap:0}.language-switch a{min-width:29px}}

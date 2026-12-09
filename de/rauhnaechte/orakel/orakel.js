@@ -1,4 +1,21 @@
 (() => {
+  const LANGUAGE = document.documentElement.lang === "en" ? "en" : "de";
+  const EN = {
+  "Halte das Deck gedrückt, um zu mischen.": "Press and hold the deck to shuffle.",
+  "Lass los, wenn es sich richtig anfühlt.": "Let go when it feels right.",
+  "Die Karten mischen sich …": "The cards are shuffling …",
+  "… solange du hältst.": "… while you hold.",
+  "Einen Moment noch.": "Just a moment longer.",
+  "Die Karten finden ihren Platz …": "The cards are finding their places …",
+  "Wähle eine Karte, die dich anspricht.": "Choose a card that speaks to you.",
+  "Tippe sie an, um sie aufzudecken.": "Tap it to reveal it.",
+  "Deine Intention": "Your intention",
+  "Zum Speichern bitte das Orakel über die Website oder eine lokale Vorschau öffnen.": "To save, please open the oracle on the website or in a local preview.",
+  "Das Kartenbild konnte nicht erstellt werden. Bitte lade die Seite erneut.": "The card image could not be created. Please reload the page.",
+  "Teilen ist gerade nicht möglich. Du kannst das Bild herunterladen.": "Sharing is unavailable right now. You can download the image.",
+  "Du kannst das Kartenbild speichern und weiterschicken.": "You can save the card image and send it to someone."
+};
+  const t = (text) => LANGUAGE === "en" ? (EN[text] || text) : text;
   const BASE = "./";
   const fix = (p) => (p && p.startsWith("./") ? BASE + p.slice(2) : p);
   const CARDS = window.oracleDeck.cards.map((c) => ({ ...c, image: fix(c.image), thumbnail: fix(c.thumbnail) }));
@@ -109,7 +126,7 @@
     $("toMed").hidden = p !== "deck";
   }
   function deckDock() {
-    dock("Halte das Deck gedrückt, um zu mischen.", "Lass los, wenn es sich richtig anfühlt.");
+    dock(t("Halte das Deck gedrückt, um zu mischen."), t("Lass los, wenn es sich richtig anfühlt."));
   }
 
   // ---------- shuffle: the deck washes out across the whole table, drifts, then settles into rows ----------
@@ -124,7 +141,7 @@
     holding = true; washing = true; holdStart = performance.now(); minUntil = holdStart + 3000;
     hit.classList.add("held");
     stage.dataset.wash = "1";
-    dock("Die Karten mischen sich …", "… solange du hältst.");
+    dock(t("Die Karten mischen sich …"), t("… solange du hältst."));
     if (reduced.matches) return;
     const c0 = deckCenter();
     slots = computeSlots();
@@ -172,7 +189,7 @@
     if (!holding) return;
     holding = false;
     hit.classList.remove("held");
-    if (minUntil - performance.now() > 400) dock("Die Karten mischen sich …", "Einen Moment noch.");
+    if (minUntil - performance.now() > 400) dock(t("Die Karten mischen sich …"), t("Einen Moment noch."));
     if (reduced.matches) { shuffleArr(order); setPhase("spreading"); slots = computeSlots(); instant(placeSlots); finishSettle(); }
   }
   function beginSettle(now) {
@@ -188,7 +205,7 @@
     const dur = 1500, delay = order.map((_, k) => k * 45 + Math.random() * 120);
     settling = { start: now, dur, delay, total: dur + Math.max(...delay), landed: [] };
     setPhase("spreading");
-    dock("Die Karten finden ihren Platz …");
+    dock(t("Die Karten finden ihren Platz …"));
   }
   function finishSettle() {
     stopFrames();
@@ -196,7 +213,7 @@
     delete stage.dataset.wash;
     inner.classList.remove("no-anim");
     els.forEach((el) => (el.tabIndex = 0));
-    order.forEach((i, k) => els[i].setAttribute("aria-label", `Verdeckte Karte ${k + 1} von ${n}`));
+    order.forEach((i, k) => els[i].setAttribute("aria-label", (LANGUAGE === "en" ? `Face-down card ${k + 1} of ${n}` : `Verdeckte Karte ${k + 1} von ${n}`)));
     hit.tabIndex = -1;
     setPhase("choose");
     els[order[0]].focus({preventScroll:true});
@@ -212,7 +229,7 @@
   hit.addEventListener("click", e => { if (e.detail === 0 && !washing) { startShuffle(); stopShuffle(); } });
 
   function chooseDock() {
-    dock("Wähle eine Karte, die dich anspricht.", "Tippe sie an, um sie aufzudecken.");
+    dock(t("Wähle eine Karte, die dich anspricht."), t("Tippe sie an, um sie aufzudecken."));
   }
 
   // ---------- choose ----------
@@ -288,9 +305,9 @@
     $("rImg").alt = card.title;
     $("rTitle").textContent = card.title;
     const paras = (card.meaning || "").split(/\n\s*\n/).filter(Boolean);
-    $("rText").innerHTML = paras.length ? paras.map((p) => `<p>${p}</p>`).join("") : '<p class="empty">Die Beschreibung folgt 2027.</p>';
+    $("rText").innerHTML = paras.length ? paras.map((p) => `<p>${p}</p>`).join("") : `<p class="empty">${LANGUAGE === 'en' ? 'The description will follow in 2027.' : 'Die Beschreibung folgt 2027.'}</p>`;
     $("rImpulse").hidden = !card.intention;
-    $("rLabel").textContent = card.promptLabel || "Deine Intention";
+    $("rLabel").textContent = card.promptLabel || t("Deine Intention");
     $("rIntention").textContent = card.intention || "";
     exportCard = card;
     prepareExport(card);
@@ -398,7 +415,7 @@
       ctx.fillText(card.title, 600, 1260, 1000);
       ctx.fillStyle = "#786846";
       ctx.font = '24px "Avenir Next", sans-serif';
-      ctx.fillText((card.promptLabel || "Deine Intention").toUpperCase(), 600, 1340);
+      ctx.fillText((card.promptLabel || t("Deine Intention")).toUpperCase(), 600, 1340);
       ctx.fillStyle = "#234b44";
       ctx.font = '42px "Fluxisch Else", sans-serif';
       const lines = [];
@@ -427,8 +444,8 @@
     } catch (error) {
       if (version !== exportVersion) return;
       byId("save-status").textContent = location.protocol === "file:"
-        ? "Zum Speichern bitte das Orakel über die Website oder eine lokale Vorschau öffnen."
-        : "Das Kartenbild konnte nicht erstellt werden. Bitte lade die Seite erneut.";
+        ? t("Zum Speichern bitte das Orakel über die Website oder eine lokale Vorschau öffnen.")
+        : t("Das Kartenbild konnte nicht erstellt werden. Bitte lade die Seite erneut.");
     }
   }
   byId("save-card").addEventListener("click", async () => {
@@ -442,12 +459,12 @@
       } catch (error) {
         if (error.name === "AbortError") return;
         byId("download-card").hidden = false;
-        byId("save-status").textContent = "Teilen ist gerade nicht möglich. Du kannst das Bild herunterladen.";
+        byId("save-status").textContent = t("Teilen ist gerade nicht möglich. Du kannst das Bild herunterladen.");
       }
     } else {
       byId("download-card").hidden = false;
       byId("download-card").click();
-      byId("save-status").textContent = "Du kannst das Kartenbild speichern und weiterschicken.";
+      byId("save-status").textContent = t("Du kannst das Kartenbild speichern und weiterschicken.");
     }
   });
 
@@ -456,7 +473,7 @@
   $("browse-deck").addEventListener("click", () => {
     if (!galleryBuilt) {
       const alphabeticalCards = CARDS.map((card, i) => ({ card, i }))
-        .sort((a, b) => a.card.title.localeCompare(b.card.title, "de", { sensitivity: "base" }));
+        .sort((a, b) => a.card.title.localeCompare(b.card.title, LANGUAGE, { sensitivity: "base" }));
       alphabeticalCards.forEach(({ card, i }) => {
         const button = document.createElement("button"); button.type = "button"; button.className = "gallery-card";
         const image = document.createElement("img"); image.src = card.thumbnail || card.image; image.alt = ""; image.loading = "lazy";

@@ -1,6 +1,6 @@
 # Rauhnächte oracle
 
-Main page: `/de/rauhnaechte/orakel/`. The `/rauhnächte/orakel/` and `/rauhnaechte/orakel/` paths forward to it on the same host.
+German page: `/de/rauhnaechte/orakel/`. English page: `/en/rauhnaechte/orakel/`. Both pages have a persistent DE/EN switch in the upper-right header. English titles, readings and reflection prompts live in `en/rauhnaechte/orakel/cards.js`; keep them in sync when changing the German text. Both languages share the drawing script, stylesheet and original German card artwork (including lettering). The `/rauhnächte/orakel/` and `/rauhnaechte/orakel/` paths forward to it on the same host.
 
 The deck currently contains all 20 finished designs in `orakelkarten/` (excluding the shared cover). Each `fullDesign` image is displayed intact and exported as a PNG at its original resolution, without additional frames or text. Accompanying meanings and intentions are editable drafts. Edit `de/rauhnaechte/orakel/cards.js` to replace them. Set `backImage` to the shared card back path and each card's `image` to its front artwork path. Paths are relative to the oracle page. Portrait images work best; fronts are displayed in full without cropping. Each card has a `title`, `meaning`, and `intention`. The number of choices follows the number of entries automatically.
 
