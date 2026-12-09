@@ -136,8 +136,8 @@ window.oracleDeck = {
       "title": "Neu",
       "image": "./art/cards/neu.webp?v=2b2da09be4",
       "fullDesign": true,
-      "meaning": "",
-      "intention": "",
+      "meaning": "Das Neue hat etwas Aufregendes an sich. Es weckt unsere Neugier, bringt frischen Wind in unser Leben und eröffnet Möglichkeiten, die wir vorher vielleicht gar nicht gesehen haben. Gleichzeitig kann es uns auch verunsichern. Denn mit dem Neuen kommt oft das Unbekannte, und wir wissen noch nicht, was uns erwartet.\n\nManchmal wünschen wir uns einen Neuanfang. Wir möchten alte Gewohnheiten hinter uns lassen, etwas verändern oder vielleicht sogar ein ganz neuer Mensch werden.\n\nVielleicht entsteht das Neue manchmal gerade dann, wenn wir aufhören, so sehr an dem festzuhalten, was wir kennen. An unseren Vorstellungen davon, wie etwas sein sollte, was wir erreichen möchten oder wer wir bisher gewesen sind.\n\nÜberlege einmal, wo in deinem Leben gerade Raum für etwas Neues entstehen könnte. Gibt es etwas, das sich langsam verändert oder das nach einem Umschwung schreit? Kannst du dem mit Neugier begegnen, ohne sofort wissen zu müssen, wohin es führt?\n\nOft halten uns gerade die Angst und die Unsicherheit vor dem Unbekannten davon ab, Neues zu wagen. Doch vielleicht müssen wir diese Gefühle gar nicht loswerden. Angst, Aufregung und Neugier liegen manchmal ganz nah beieinander. Vielleicht können wir ihnen mit etwas Offenheit begegnen und sie als Teil der Veränderung willkommen heißen, anstatt uns von ihnen zurückhalten zu lassen.",
+      "intention": "Gib dem Neuen Raum und lass dich überraschen, was entsteht.",
       "promptLabel": "Impuls",
       "originalImage": "../../../orakelkarten/Neu.png",
       "thumbnail": "./art/cards/neu-thumb.webp?v=2740049a80"
