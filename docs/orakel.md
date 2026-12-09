@@ -14,3 +14,7 @@ Publish these files through the existing Nokmali hosting process. The aliases do
 ## Viewing assets
 
 Run `python3 scripts/optimize_orakel_assets.py` from the repository root (requires Pillow and fontTools) after changing card artwork. The deck uses 640px WebP viewing images and 320px gallery thumbnails in `de/rauhnaechte/orakel/art/cards/`. Original PNG paths remain in `originalImage` for full-resolution exports, loaded only when saving or sharing. The cover is preloaded; gallery images are assigned only when the gallery opens. Compact Latin WOFF font subsets are local to the Orakel page; source fonts remain unchanged.
+
+## Journal invitation
+
+Both languages include an optional text-only journal invitation below the complete revealed reading and existing draw/save actions. It lives inside the hidden reading section, so it is absent during shuffling and choosing. Desktop preserves the first reading row and scrolls to the invitation below; mobile uses the existing reading scroll. The Amazon.de URL was supplied by the author; preserve its query parameters. The English version states that the journal is in German. No extra scripts or dependencies are used.

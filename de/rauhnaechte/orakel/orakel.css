@@ -114,3 +114,12 @@ transition:transform var(--dur) var(--ease),opacity .35s ease,filter .35s ease;t
 .language-switch a:hover{color:var(--teal)}
 .language-switch a:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
 @media(max-width:420px){.top{gap:6px;padding-inline:10px}.top-actions{gap:4px}.top-actions>.pill{padding:8px 10px;font-size:12px}.brand{gap:5px;font-size:19px}.language-switch{gap:0}.language-switch a{min-width:29px}}
+
+/* An optional next step, below the complete reading and its existing actions. */
+.reading{grid-template-rows:calc(100% - 28px) auto;overflow-y:auto;row-gap:40px;overscroll-behavior:contain}
+.journal-invitation{grid-column:2;min-width:0;margin:0 0 16px;padding:28px 0 12px;border-top:1px solid var(--line);align-self:start}
+.journal-invitation h2{margin:0 0 14px;font-family:var(--display);font-size:26px;font-weight:400;line-height:1.2;color:var(--ink)}
+.journal-invitation p{margin:0 0 20px;font-size:16px;line-height:1.6;color:var(--soft);text-wrap:pretty}
+.journal-invitation .journal-language{margin-top:-8px;margin-bottom:20px;font-size:14px}
+.journal-invitation .journal-link{max-width:100%;text-align:center;white-space:normal}
+@media(max-width:700px){.journal-invitation{margin:40px 2px 0;padding-top:28px}.journal-invitation h2{font-size:24px}.journal-invitation .journal-link{width:100%;padding-inline:16px}}
