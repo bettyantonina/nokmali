@@ -166,8 +166,8 @@ window.oracleDeck = {
       "title": "Traum",
       "image": "./art/cards/traum.webp?v=d4d33f7030",
       "fullDesign": true,
-      "meaning": "",
-      "intention": "",
+      "meaning": "Jede Nacht, wenn wir schlafen, tauchen wir in eine Welt ein, in der plötzlich Dinge möglich sind, die uns im Wachzustand völlig absurd erscheinen würden. Menschen, Orte und Erinnerungen vermischen sich, die Zeit verliert ihre gewohnte Ordnung und manchmal erleben wir Gefühle, die uns noch lange nach dem Aufwachen begleiten.\n\nUnsere Träume sind faszinierend, gerade weil wir sie nicht vollständig verstehen oder kontrollieren können. Vielleicht spiegeln sie etwas wider, das uns beschäftigt, vielleicht tauchen Erinnerungen, Sehnsüchte oder Ängste in ungewöhnlichen Bildern auf.\n\nAber wir träumen nicht nur nachts. Auch tagsüber verlieren wir uns manchmal in Vorstellungen und Fantasien. Wir stellen uns Dinge vor, die wir gerne erleben würden, denken über andere Möglichkeiten nach oder lassen unsere Gedanken einfach schweifen.\n\nAls Kinder war das oft ganz selbstverständlich. Wir konnten uns stundenlang in erfundenen Welten verlieren, ohne uns zu fragen, ob das alles realistisch oder sinnvoll ist. Später beginnen wir, unsere Träume schneller auf ihre Machbarkeit zu prüfen. Dabei ist es doch gerade die Vorstellungskraft, die uns über das hinausdenken lässt, was wir bereits kennen.\n\nVielleicht lohnt es sich, deinen Träumen wieder etwas mehr Aufmerksamkeit zu schenken. Den nächtlichen Bildern ebenso wie den kleinen und großen Tagträumen. Was taucht immer wieder auf? Welche Gefühle begleiten sie? Was weckt deine Neugier oder lässt etwas in dir lebendig werden?",
+      "intention": "Lasse deiner Fantasie freien Raum und schaue, was sich darin zeigt.",
       "promptLabel": "Impuls",
       "originalImage": "../../../orakelkarten/Traum.png",
       "thumbnail": "./art/cards/traum-thumb.webp?v=dbc4de8aa2"
