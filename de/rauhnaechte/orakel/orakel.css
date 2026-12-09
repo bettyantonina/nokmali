@@ -148,3 +148,5 @@ body:has(.stage:not([data-phase="deck"]))>.journal-on-start{display:none}
 
 /* Keep the mobile journal invitation to its link only. */
 @media(max-width:700px){.journal-invitation h2,.journal-invitation p,.journal-start-link{display:none}}
+
+@media(max-width:700px){.intro>.eyebrow{display:none}}
