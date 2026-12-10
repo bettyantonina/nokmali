@@ -67,3 +67,5 @@ nokmali-journal,nokmali-newsletter{display:block;min-width:0}nokmali-journal[hid
 .nk-newsletter .nk-signup-form .nk-newsletter-load{width:100%;border-radius:8px}
 .nk-newsletter .nk-newsletter-meta .nk-newsletter-launch{font:inherit;margin:0}
 @media(max-width:600px){.nk-newsletter{padding:22px 16px 18px}.nk-newsletter h2{font-size:25px}.nk-newsletter .nk-newsletter-lead,.nk-newsletter .nk-letter-body p{font-size:13px;line-height:1.5}.nk-newsletter .nk-letter-eyebrow{font-size:10px;margin-bottom:12px}.nk-newsletter .nk-signature{font-size:11px}.nk-newsletter .nk-newsletter-meta{font-size:11px}}
+
+.nk-card-interest{text-align:center;padding:18px 4px 8px;color:#42554e}.nk-card-interest p{margin:0 0 8px;font-size:15px;line-height:1.5}.nk-card-interest .nk-link{font-size:14px}.nk-card-interest .nk-small{font-size:11px;max-width:42ch;margin:10px auto 0;line-height:1.5}

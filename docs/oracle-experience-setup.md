@@ -102,7 +102,7 @@ No `newsletter_subscription_confirmed` is emitted: confirmation occurs through M
 
 Incoming UTM query strings are left intact for the existing PostHog pageview/campaign attribution. No new custom campaign storage, subscriber identifier or UTM rewriting was added. Existing journal QR logic still supplies its edition-specific UTMs. Share links use the clean, language-correct canonical oracle URL; paid campaign identifiers are not copied into organic sharing links. Compare Instagram campaigns using their incoming landing-page UTMs in PostHog and Amazon results using Amazon Attribution reports separately.
 
-The optional physical deck interest signup remains disabled/reserved in public config. No public form, availability claim, release date or event is exposed. To implement later, use a separate MailerLite form/group and separate consent; do not reuse newsletter consent. There is intentionally no question-submission form.
+Physical-card interest uses a bilingual, optional mailto invitation below the reading. The visitor opens a draft addressed to Helene and sends it themselves; there is no automatic submission, payment, release-date promise or newsletter subscription. Configure physicalDeck.enabled and physicalDeck.interestEmail in experience-config.js. A physical_deck_interest event measures the link click only, with analytics consent; it does not prove that an email was sent. Replies and interest records are handled in the contact mailbox. A future mailing-list form must use separate consent from the newsletter.
 
 ## Verification and limits
 

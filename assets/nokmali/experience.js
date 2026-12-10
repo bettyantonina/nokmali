@@ -186,6 +186,18 @@
     }
   }
   customElements.define('nokmali-newsletter',Newsletter);
+  class CardInterest extends HTMLElement {
+    connectedCallback() {
+      const deck=config.physicalDeck;
+      if (!deck?.enabled || !deck.interestEmail) {this.hidden=true;return;}
+      this.innerHTML=`<section class="nk-card-interest"><p>${en ? 'Would you like to hold these cards in your hands?' : 'Diese Karten auch zum Anfassen?'}</p><a class="nk-link" data-nokmali-event="physical_deck_interest">${en ? 'I’m interested in the physical cards' : 'Ich interessiere mich für die gedruckten Karten'}</a><p class="nk-small">${en ? 'Opens an email to Helene. No preorder and no newsletter signup.' : 'Öffnet eine E-Mail an Helene. Keine Vorbestellung und keine Newsletter-Anmeldung.'}</p></section>`;
+      const subject=en ? 'Interest in the Nokmali physical cards' : 'Interesse an den gedruckten Nokmali-Karten';
+      const body=en ? 'Hello Helene,\n\nI’m interested in the physical Nokmali cards. Please let me know when they become available.\n\nWarm wishes' : 'Hallo Helene,\n\nich interessiere mich für die gedruckten Nokmali-Karten. Bitte gib mir Bescheid, wenn sie erhältlich sind.\n\nHerzliche Grüße';
+      this.querySelector('a').href='mailto:'+deck.interestEmail+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+    }
+  }
+  customElements.define('nokmali-card-interest',CardInterest);
+
   let oracleVisitRecorded=false;
   const visit=()=>{if (!oracleVisitRecorded && document.querySelector('.stage') && window.nokmaliConsent?.allows('analytics') && window.posthog) { oracleVisitRecorded=true;window.nokmaliTrack('oracle_visit'); }};
   document.addEventListener('nokmali:tracking-ready',visit); visit();

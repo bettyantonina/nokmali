@@ -35,5 +35,5 @@ window.nokmaliExperience = {
     // It means submission accepted / check inbox, NEVER confirmed double opt-in.
     submittedSelector: '.ml-form-successBody.row-success'
   },
-  physicalDeck: { enabled: false, forms: { de: null, en: null } }
+  physicalDeck: { enabled: true, interestEmail: 'hello.nokmali@gmail.com' }
 };
