@@ -6,18 +6,6 @@
   <meta name="robots" content="noindex, nofollow">
   <title>Tracking disabled - Nokmali</title>
   <link rel="canonical" href="https://nokmali.com/disable-tracking/">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&amp;display=swap" rel="stylesheet">
-  <!-- PostHog analytics -->
-  <script>
-    !function(t,e){var o,n,p,r;e.__SV||(window.posthog&&window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="rn sn init kn Qr wn Cn yn capture calculateEventProperties Rn register register_once unregister An getFeatureFlag getFeatureFlagPayload getFeatureFlagResult isFeatureEnabled reloadFeatureFlags updateFlags on onFeatureFlags identify setPersonProperties unsetPersonProperties group resetGroups setGroupProperties reset setIdentity clearIdentity get_distinct_id getGroups get_session_id alias set_config startSessionRecording stopSessionRecording captureException startExceptionAutocapture stopExceptionAutocapture opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing get_explicit_consent_status is_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
-    posthog.init("phc_rWR6V9kkbeSeJS9MBYraNUzNsY7CSmZvgj9CX4bK9abT", {
-      api_host: "https://eu.i.posthog.com",
-      defaults: "2026-05-30",
-      person_profiles: "identified_only"
-    });
-  </script>
   <style>
     :root {
       --paper: #F4EFE6;
@@ -95,63 +83,24 @@
   <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png?v=bowl-logo-v1">
   <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png?v=bowl-logo-v1">
   <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png?v=bowl-logo-v1">
+<link rel="stylesheet" href="/assets/nokmali/local-fonts.css?v=1">
+<link rel="stylesheet" href="/assets/nokmali/consent.css?v=1">
+<script src="/assets/nokmali/consent.js?v=1" defer></script>
 </head>
 <body>
   <main>
     <h1>Tracking disabled on this browser.</h1>
-    <p>PostHog will no longer capture pageviews, clicks or session recordings from this browser unless tracking is enabled again.</p>
+    <p>Optional analytics and advertising stay off unless you change your choices. This does not delete data previously sent to providers.</p>
     <button id="enable-tracking" type="button">Enable tracking again</button>
     <p class="status" id="tracking-status" role="status" aria-live="polite"></p>
   </main>
 
   <script>
-    (function () {
-      var status = document.getElementById("tracking-status");
-      var enableButton = document.getElementById("enable-tracking");
-      var attempts = 0;
-      var maxAttempts = 100;
-
-      function setStatus(message) {
-        status.textContent = message;
-      }
-
-      function posthogReady() {
-        return window.posthog &&
-          window.posthog.__loaded &&
-          typeof window.posthog.opt_out_capturing === "function" &&
-          typeof window.posthog.opt_in_capturing === "function";
-      }
-
-      function whenPostHogReady(callback) {
-        if (posthogReady()) {
-          callback();
-          return;
-        }
-
-        attempts += 1;
-        if (attempts >= maxAttempts) {
-          setStatus("PostHog did not finish loading. Please refresh this page and try again.");
-          return;
-        }
-
-        window.setTimeout(function () {
-          whenPostHogReady(callback);
-        }, 100);
-      }
-
-      whenPostHogReady(function () {
-        window.posthog.opt_out_capturing();
-        setStatus("Tracking is currently disabled for this browser.");
-      });
-
-      enableButton.addEventListener("click", function () {
-        attempts = 0;
-        whenPostHogReady(function () {
-          window.posthog.opt_in_capturing();
-          setStatus("Tracking is enabled again for this browser.");
-        });
-      });
-    }());
+    document.addEventListener('DOMContentLoaded',function(){
+      document.getElementById('enable-tracking').textContent='Privacy settings';
+      document.getElementById('enable-tracking').addEventListener('click',()=>window.nokmaliConsent.open());
+      document.getElementById('tracking-status').textContent='Optional analytics and advertising are disabled in this browser.';
+    });
   </script>
 </body>
 </html>

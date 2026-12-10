@@ -1,0 +1,50 @@
+# Privacy controls: implemented behaviour and remaining account work
+
+## Website controls implemented
+
+- PostHog and Google Ads bootstrap code is inert until consent. No optional vendor SDK, flag request, cookie-less analytics request or ad tag is loaded before the relevant choice.
+- Visitors can reject both, allow both or choose analytics and advertising independently. Neither optional category is preselected. Reject and allow use equal visual styling. Refusal does not restrict cards, readings, downloads, coaching content or booking.
+- Necessary consent preference: `nokmali-consent-v1`, localStorage, version/timestamp/two booleans only, 180 days. Expired or malformed choices are discarded. Storage failure leaves optional services off by default and lets an explicit choice work for the current page. Browser GPC and DNT override a saved opt-in.
+- Footer “Privacy settings” / “Datenschutzeinstellungen” opens the same accessible native dialog. The initial oracle's discreet Datenschutz/Privacy action opens the choices and links to the notice. Escape closes without saving. Withdrawing clears accessible legacy first-party tracking storage, preserves reflection entries and reloads to unload previous SDKs. Other open tabs refresh their choice on storage changes. Consent is origin-specific; a choice on a different domain is not assumed to transfer.
+- PostHog after consent: `persistence:'memory'`, `person_profiles:'never'`, autocapture/session replay/performance/pageleave/feature-flag requests disabled, IP capture disabled in client configuration. `before_send` rechecks consent, sends `$ip:null` and `$geoip_disable:true`, removes unknown properties, raw query strings, hashes, input values and initial/referrer URL properties; only controlled event properties and bounded campaign labels remain. HTTP connections still expose a transport IP to the provider. Account IP handling and server retention need verification separately; this is not a claim that the provider never receives an IP.
+- Google Ads after advertising consent only. `ad_personalization` and `analytics_storage` denied; Google signals and ad-personalisation signals disabled. On initial rejection, neither consent-mode pings nor tags are loaded. On withdrawal after a previous opt-in, an already loaded Google SDK is given a denied update before the page reloads; this cannot recall requests already sent. Google third-party cookies/server records cannot be deleted from this site's JavaScript; withdrawal stops new loading and clears accessible first-party tracking storage.
+- Site fonts are hosted locally under `fonts/hanken/` with their SIL Open Font License. No initial Google Fonts connection. Existing typography and weight mapping retained.
+- Existing Cal.com EU booking scripts load on the first booking click, independently of optional tracking consent. If loading fails, use the normal external booking URL. Arbitrary incoming URL parameters are no longer forwarded to Cal.com. Existing booking callbacks and redirects are retained; their analytic events require analytics consent.
+- Newsletter HTML, MailerLite SDK and Google reCAPTCHA load only after “Allow signup services” / “Formulardienste erlauben”, with the provider explanation visible before the action. This separate, page-only service permission can be withdrawn by closing/unloading the form; it is not optional analytics/ads consent or confirmation of a newsletter subscription. Its fonts are local and optional provider form-view-counter requests were removed. The native action, hidden fields, CAPTCHA, loading UI and callback are retained. The field requires email only. Failed script loads produce an accessible retry state. Accepted submission asks for inbox confirmation; it never claims confirmed subscription. No confirmed-subscription event or fabricated confirmation route exists.
+- Public privacy drafts now describe these actual controls. Both keep `noindex` and clear remaining-review wording. Newsletter remains disabled pending real provider/email verification. No campaign or automation was scheduled or sent.
+
+## What the website cannot configure
+
+JavaScript in this public GitHub Pages repository cannot log in to provider accounts, set server-side deletion periods, change mailbox retention or edit MailerLite campaign defaults. Public form IDs and the public PostHog ingest key do not grant those administrator permissions. No private credentials have been requested or embedded. Setting a number in public configuration would not implement deletion in those systems.
+
+A PostHog integration was found but is not installed/connected as of this work. It was suggested so account configuration can be inspected with verified access. No MailerLite integration was returned by the available plugin search. Do not claim account settings were changed without an authenticated tool result or verified owner action. Some integration permissions may still not expose retention settings; check actual capabilities after connection.
+
+## Exact remaining owner/account steps
+
+### MailerLite (no newsletters should be sent yet)
+
+1. Open **Account settings → Default settings** and disable **Track opens**, if available. Confirm that it is also off in each future campaign before sending. This website cannot set that toggle.
+2. Review click tracking separately: disabling opens does **not** disable clicks. The current [MailerLite guidance](https://www.mailerlite.com/help/how-to-enable-and-disable-tracking) says clicks remain tracked. Check the actual account capabilities or ask MailerLite support about disabling individual click tracking. If the selected service keeps it, describe it accurately and obtain the appropriate consent before sending; do not promise “no click tracking” on the basis of an open-tracking toggle.
+3. Keep the German oracle form’s **Double opt-in** toggle on. The owner screenshot showed it enabled. Verify sender and reply-to as `hello.nokmali@gmail.com`. Configure the provider's post-confirmation screen with the January launch text, if the account allows editing; never copy that into submission-success text. Current default confirmation content was locked in the owner's UI.
+4. Review the MailerLite DPA, provider entity/region and retention/deletion controls. Decide how long unconfirmed submissions are retained, how consent evidence is retained and how unsubscribe/suppression records are handled. Do not delete suppression information without considering re-import prevention. Record the actual chosen settings/process; no deletion automation has been installed by this task.
+5. On a preview with this form enabled, manually complete the CAPTCHA using a test address you control, submit once, check the inbox and confirm. Verify the correct subscriber group in MailerLite and the configured reply-to. Test unsubscribe using a provider-generated test message with its genuine unsubscribe link, not an invented URL. Do not send a broadcast or activate a welcome automation as part of this test. A mocked callback is not a delivery/confirmation/unsubscribe test.
+6. Provide the remaining three source/language form embeds when ready. Each source without its own configuration remains hidden; the configured German oracle can open independently once verified.
+
+### PostHog
+
+1. Install/connect the suggested PostHog integration, or open the project settings directly. Confirm the current EU project and applicable DPA/region.
+2. Under **Settings → Project → General**, check that **IP data capture** discards IP data. Review server-side transformations/GeoIP too. Browser filtering is already active; it does not set the account's data-retention controls. [Provider data-collection guidance](https://posthog.com/docs/privacy/data-collection).
+3. Set a documented, purpose-appropriate event retention period if the plan exposes it, or establish a real deletion/review process supported by the account. Verify what the account actually applies. Session replay is disabled in this site's client code, but this does not retroactively delete old recordings; review/delete older data through the account only with proper scope.
+
+### Other service records
+
+- Check Google Ads account retention and audience settings. No personalised advertising is enabled by the new site code. Previously collected data and account audiences need separate review.
+- Check Cal.com and connected calendars/video services, their DPAs, account region and deletion settings for past appointments.
+- Decide an enquiry-record deletion practice for the Gmail business inbox. Retention for client contracts, invoices and any sensitive coaching records must reflect the actual business obligations; a website notice is not a substitute for that policy.
+- GitHub Pages controls its own host/security logs. Do not invent a log-deletion period or claim that a public repo can configure it.
+
+## Release gate and verification
+
+Do not remove the privacy draft notice or enable newsletter signup merely because the UI tests pass. Finish the real provider settings and email-flow checks above, record the results and update the public retention/recipient details to match. Keep the code in the review branch until these release requirements are resolved. Main/deployment is not automatically authorised by this implementation.
+
+Regression test: `python3 scripts/check_privacy_controls.py --base-url http://127.0.0.1:8765 --cdp-url http://127.0.0.1:9338` (requires the existing development dependency `websocket-client`, a local preview server and Chromium remote debugging). It blocks optional vendor requests while checking whether requests would occur. It does not submit email, create appointments, change provider accounts or send newsletters. It covers both languages at seven widths, separate category choices, rejection, withdrawal, expiry, GPC, blocked-default public routes and absence of runtime exceptions.

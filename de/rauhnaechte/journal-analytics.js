@@ -1,6 +1,7 @@
 /* Journal QR attribution uses the existing Nokmali PostHog project. */
 (function () {
   'use strict';
+  if (!window.nokmaliConsent?.allows('analytics')) return;
   if (window.__nokmaliJournalAnalyticsLoaded) return;
   window.__nokmaliJournalAnalyticsLoaded = true;
 
@@ -56,7 +57,15 @@
   window.posthog.init('phc_rWR6V9kkbeSeJS9MBYraNUzNsY7CSmZvgj9CX4bK9abT', {
     api_host: 'https://eu.i.posthog.com',
     defaults: '2026-05-30',
-    person_profiles: 'identified_only',
+    person_profiles: 'never',
+      persistence: 'memory',
+      autocapture: false,
+      disable_session_recording: true,
+      capture_pageleave: false,
+      capture_performance: false,
+      advanced_disable_flags: true,
+      ip: false,
+      before_send: function(event) { return window.nokmaliConsent?.filterEvent(event) || null; },
     autocapture: false,
     disable_session_recording: true,
     capture_pageview: false,

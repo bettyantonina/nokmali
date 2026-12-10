@@ -7,12 +7,20 @@
   <title>Reflection Tools — Nokmali Tools</title>
   <link rel="canonical" href="https://nokmali.com/tools/reflection/">
   <!-- PostHog analytics -->
-  <script>
+  <script type="text/plain" data-nk-consent="analytics">
     !function(t,e){var o,n,p,r;e.__SV||(window.posthog&&window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="capture".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
     posthog.init("phc_rWR6V9kkbeSeJS9MBYraNUzNsY7CSmZvgj9CX4bK9abT", {
       api_host: "https://eu.i.posthog.com",
       defaults: "2026-05-30",
-      person_profiles: "identified_only"
+      person_profiles: 'never',
+      persistence: 'memory',
+      autocapture: false,
+      disable_session_recording: true,
+      capture_pageleave: false,
+      capture_performance: false,
+      advanced_disable_flags: true,
+      ip: false,
+      before_send: function(event) { return window.nokmaliConsent?.filterEvent(event) || null; }
     });
   </script>
   <style>
@@ -1634,6 +1642,8 @@
   <link rel="icon" type="image/png" sizes="16x16" href="../../favicon-16x16.png?v=bowl-logo-v1">
   <link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png?v=bowl-logo-v1">
   <link rel="stylesheet" href="../../brand-logo.css?v=bowl-logo-v1">
+<link rel="stylesheet" href="/assets/nokmali/consent.css?v=1">
+<script src="/assets/nokmali/consent.js?v=1" defer></script>
 </head>
 <body>
   <nav aria-label="Nokmali coaching tools">
