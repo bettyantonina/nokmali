@@ -11,19 +11,23 @@
   <link rel="alternate" hreflang="en" href="https://nokmali.com/rauhnaechte/oracle/">
   <link rel="canonical" href="https://nokmali.com/rauhnaechte/oracle/">
   <link rel="icon" href="/favicon.ico">
-  <link rel="stylesheet" href="/de/rauhnaechte/orakel/orakel.css?v=42">
+  <link rel="stylesheet" href="/de/rauhnaechte/orakel/orakel.css?v=44">
   <script src="./cards.js?v=1" defer></script>
-  <script src="/de/rauhnaechte/orakel/orakel.js?v=30" defer></script>
+  <script src="/de/rauhnaechte/orakel/orakel.js?v=31" defer></script>
   <script src="/de/rauhnaechte/journal-analytics.js?v=2" defer></script>
+  <link rel="stylesheet" href="/assets/nokmali/experience.css?v=2">
+  <script src="/assets/nokmali/experience-config.js?v=4" defer></script>
+  <script src="/assets/nokmali/experience.js?v=3" defer></script>
+<link rel="stylesheet" href="/assets/nokmali/legal-links.css?v=1">
 </head>
 <body>
 <a class="skip-link" href="#hit">Skip to the deck</a>
 <main class="stage" id="stage" data-phase="deck">
 <header class="top" data-screen-label="Oracle">
-<a class="brand" href="/index.html" aria-label="Nokmali home"><img src="/art/nokmali-bowl-logo.png" alt=""><span>Nokmali</span></a>
+<a class="brand" data-nokmali-event="about_nokmali_clicked" href="/"><img src="/art/nokmali-bowl-logo.png" alt=""><span class="brand-copy"><span class="brand-name">Nokmali</span><span class="brand-about">About Nokmali</span></span></a>
 <div class="top-actions"><button class="pill" id="restart" type="button" hidden>← Start again</button>
 <a class="pill" id="toMed" href="/meditations/">Meditations</a>
-<a class="pill" id="toJournal" href="https://www.amazon.de/dp/B0HRLJPKWW/?maas=maas_adg_F3A5A4504FAFA6C15F69821BF29303D9_afap_abs&amp;ref_=aa_maas&amp;tag=maas" target="_blank" rel="noopener noreferrer">Journal</a>
+<a class="pill" id="toJournal" hidden href="https://www.amazon.de/dp/B0HRLJPKWW/?maas=maas_adg_F3A5A4504FAFA6C15F69821BF29303D9_afap_abs&amp;ref_=aa_maas&amp;tag=maas" target="_blank" rel="noopener noreferrer">Journal</a>
 <nav class="language-switch" aria-label="Language"><a href="/de/rauhnaechte/orakel/" lang="de" hreflang="de" aria-label="Deutsch">DE</a><span aria-hidden="true">/</span><a href="/rauhnaechte/oracle/" lang="en" hreflang="en" aria-current="page" aria-label="English">EN</a></nav></div>
 </header>
 <div class="table" id="table">
@@ -39,8 +43,7 @@
 <div class="dock" id="dock">
 <ol class="steps" id="steps" aria-hidden="true"><li data-s="deck">Shuffle</li><li data-s="choose">Choose</li><li data-s="reveal">Read</li></ol>
 <p class="say" id="say" role="status" aria-live="polite"></p>
-<div class="actions" id="actions"><button class="pill" id="browse-deck" type="button" aria-haspopup="dialog">Browse all cards</button></div>
-<a class="journal-start-link" href="#journal">Your inner journey continues · The journal</a>
+<div class="actions" id="actions"><button class="pill" id="browse-deck" type="button" aria-haspopup="dialog">Browse all cards</button><a class="oracle-privacy" href="/privacy/">Privacy</a></div>
 </div>
 <section class="reading" id="reading" hidden aria-labelledby="rTitle">
 <div class="slot" id="slot"><div class="flip" id="flip"><div class="face back"></div><div class="face front"><img id="rImg" alt=""></div></div></div>
@@ -50,22 +53,16 @@
 <h2 id="rTitle"></h2>
 <div class="text" id="rText" tabindex="0" aria-label="Card description"></div>
 <div class="impulse" id="rImpulse"><p class="eyebrow" id="rLabel">Reflection</p><p id="rIntention"></p></div>
-<div class="actions"><button class="btn" id="again" type="button">Draw another card ↻</button><button class="btn ghost" id="save-card" type="button" disabled>Save or share image</button><a class="btn ghost" id="download-card" hidden>Download image</a></div>
-<p class="save-status" id="save-status" role="status"></p></article>
-<section class="journal-invitation" aria-labelledby="journal-title">
-<h2 id="journal-title">Your inner journey continues.</h2>
-<p>Discover <em>Die zwölf Nächte</em>, my creative Rauhnächte journal. Twelve nights of writing, painting, dreaming and reflection, with guided visualizations and personal prompts to accompany you throughout the coming year.</p>
-<p class="journal-language">The journal is in German.</p>
-<a class="btn ghost journal-link" href="https://www.amazon.de/dp/B0HRLJPKWW/?maas=maas_adg_F3A5A4504FAFA6C15F69821BF29303D9_afap_abs&amp;ref_=aa_maas&amp;tag=maas" target="_blank" rel="noopener noreferrer">Discover the journal on Amazon</a>
-</section>
+<div class="actions"><button class="btn" id="again" type="button">Draw another card ↻</button><button class="btn ghost" id="save-card" type="button" disabled>Download image</button><button class="btn ghost" id="share-card" type="button">Share card</button><a class="btn ghost" id="download-card" hidden>Download image</a></div>
+<input class="share-link-fallback" id="share-link-fallback" type="url" readonly hidden aria-label="Oracle link to copy"><p class="save-status" id="save-status" role="status"></p></article>
+<div class="oracle-followup">
+<nokmali-journal></nokmali-journal>
+<nokmali-newsletter source="oracle"></nokmali-newsletter>
+<p class="nk-return"><strong>A new day, a new perspective.</strong>Come back whenever you feel like a little moment for yourself.</p>
+<footer class="oracle-footer"><span>© Nokmali</span><a href="/privacy/">Privacy</a><a href="/" data-nokmali-event="about_nokmali_clicked">About Nokmali</a></footer>
+</div>
 </section>
 </main>
-<section class="journal-invitation journal-on-start" id="journal" aria-labelledby="journal-start-title">
-<h2 id="journal-start-title">Your inner journey continues.</h2>
-<p>Discover <em>Die zwölf Nächte</em>, my creative Rauhnächte journal. Twelve nights of writing, painting, dreaming and reflection, with guided visualizations and personal prompts to accompany you throughout the coming year.</p>
-<p class="journal-language">The journal is in German.</p>
-<a class="btn ghost journal-link" href="https://www.amazon.de/dp/B0HRLJPKWW/?maas=maas_adg_F3A5A4504FAFA6C15F69821BF29303D9_afap_abs&amp;ref_=aa_maas&amp;tag=maas" target="_blank" rel="noopener noreferrer">Discover the journal on Amazon</a>
-</section>
 <dialog class="gallery-dialog" id="deck-gallery" aria-labelledby="gallery-title"><div class="gallery-header"><h2 id="gallery-title">All oracle cards</h2><button class="pill" id="close-gallery" type="button">Close</button></div><div class="gallery-grid" id="gallery-grid"></div></dialog><noscript>Please enable JavaScript to draw a card.</noscript>
 </body>
 </html>

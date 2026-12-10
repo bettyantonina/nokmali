@@ -139,7 +139,7 @@ body:has(.stage:not([data-phase="deck"]))>.journal-on-start{display:none}
 .top-actions{width:auto;flex-wrap:nowrap;gap:6px}
 .top-actions>.pill{border:0;border-radius:0;background:none;padding:0;min-height:44px;font-size:12px;white-space:nowrap;gap:0}
 .top-actions>.pill:hover{background:none}
-.brand{gap:4px;flex-shrink:0;font-size:18px}.brand span{display:inline}.brand img{width:26px;height:26px}
+.brand{gap:4px;flex-shrink:0;font-size:18px}.brand img{width:26px;height:26px}
 .nav-label-full{display:none}.nav-label-short{display:inline}
 #toJournal::before,.top-actions>.language-switch::before{content:"·";margin-right:6px;color:var(--soft)}
 .language-switch{gap:0;font-size:12px}.language-switch a{min-width:22px;min-height:44px}
@@ -150,3 +150,16 @@ body:has(.stage:not([data-phase="deck"]))>.journal-on-start{display:none}
 @media(max-width:700px){.journal-invitation h2,.journal-invitation p,.journal-start-link{display:none}}
 
 @media(max-width:700px){.intro>.eyebrow{display:none}}
+
+/* Keep the invitation to Nokmali within the original brand signature. */
+.brand{min-height:44px}
+.brand .brand-copy{display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+.brand-name{line-height:1}
+.brand-about{font-family:var(--body);font-size:11px;font-weight:400;line-height:1.3;color:var(--soft);white-space:nowrap;text-decoration:underline;text-decoration-color:#3e62584d;text-underline-offset:3px}
+.brand:hover .brand-about,.brand:focus-visible .brand-about{color:var(--ink);text-decoration-color:currentColor}
+@media(max-width:600px){.brand-about{font-size:10px}}
+
+/* Follow-up content shares one quiet reading column. */
+.reading:has(.oracle-followup){row-gap:24px}
+.share-link-fallback{width:100%;min-height:44px;padding:8px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:inherit}
+@media(min-width:701px){.panel .actions .btn{font-size:13px;padding:10px 16px}}

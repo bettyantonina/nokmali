@@ -1,0 +1,38 @@
+nokmali-journal,nokmali-newsletter{display:block;min-width:0}nokmali-journal[hidden],nokmali-newsletter[hidden]{display:none!important}
+.nk-journal,.nk-newsletter{color:#203744;border-top:1px solid #bbc9c2;padding-top:24px}
+.nk-journal{display:grid;grid-template-columns:110px minmax(0,1fr);gap:20px;align-items:start}
+.nk-cover{display:block}.nk-cover img{display:block;width:100%;height:auto;box-shadow:0 5px 16px #20374418}
+.nk-journal h2,.nk-newsletter h2,.nk-oracle-invitation h2{font-family:var(--display,var(--f-display,"Oracle Else")),sans-serif;font-weight:400;font-size:26px;line-height:1.2;margin:0 0 12px}
+.nk-journal h3{font-size:15px;font-weight:500;line-height:1.4;margin:16px 0 4px}
+.nk-journal p,.nk-newsletter p,.nk-oracle-invitation p{font-size:15px;line-height:1.6;margin:0 0 12px;color:#42554e;text-wrap:pretty}
+.nk-journal .nk-small,.nk-newsletter .nk-small{font-size:12px;line-height:1.6}
+.nk-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#304d48;font-size:14px;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.nk-link:hover{color:#203744;text-decoration-thickness:2px}
+.nk-previews{grid-column:1/-1;font-size:13px;color:#42554e}.nk-previews summary{cursor:pointer;min-height:44px;padding-block:12px}.nk-previews>div{display:flex;gap:16px;padding:8px 0}.nk-previews a{width:calc(50% - 8px);max-width:180px}.nk-previews img{display:block;width:100%;height:auto}
+.nk-newsletter{max-width:600px;margin:28px auto 0}.nk-form iframe{display:block;width:100%;border:0;min-height:120px;color-scheme:light}.nk-form-status{font-size:13px!important}
+.nk-oracle-invitation{display:flex;align-items:center;gap:28px;max-width:660px;margin:30px auto 50px;padding:28px 24px;border-top:1px solid #bbc9c2}
+.nk-oracle-invitation img{width:86px;height:129px;object-fit:contain;flex-shrink:0;transform:rotate(-4deg)}
+.nk-home-secondary{width:min(100% - 40px,660px);margin:0 auto 50px}.nk-home-secondary:has(nokmali-newsletter[hidden]){display:none}
+.oracle-followup{grid-column:1/-1;width:min(100%,740px);justify-self:center;align-self:start;padding:0 0 24px}
+.nk-return{border-top:1px solid #bbc9c2;padding-top:20px;margin-top:24px;color:#42554e;font-size:13px;line-height:1.6}.nk-return strong{display:block;font-weight:500;color:#203744}
+.oracle-footer{display:flex;justify-content:space-between;gap:16px;margin-top:20px;font-size:12px;color:#42554e}.oracle-footer a{text-underline-offset:4px}
+@media(max-width:700px){.nk-journal{grid-template-columns:76px minmax(0,1fr);gap:14px}.nk-journal h2,.nk-newsletter h2{font-size:23px}.nk-journal p{font-size:14px}.nk-journal .nk-small{font-size:12px}.nk-journal h3{margin-top:12px}.oracle-followup{margin-top:24px}.nk-oracle-invitation{gap:20px;padding:24px 4px;margin:24px 20px 36px}.nk-oracle-invitation img{width:68px;height:102px}.nk-oracle-invitation h2{font-size:24px}.nk-oracle-invitation p{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.nk-oracle-invitation img{transform:none}}
+
+@media(max-width:700px){.nk-journal{grid-template-columns:minmax(0,1fr)}.nk-cover{width:76px}.nk-journal-copy{min-width:0}}
+
+/* A personal letter: one narrow column, with a quiet signature rather than a box. */
+.nk-newsletter{max-width:560px}
+.nk-newsletter h2{font-size:clamp(25px,2.4vw,32px);line-height:1.16;max-width:21ch;margin-bottom:16px;text-wrap:balance}
+.nk-newsletter .nk-newsletter-lead{font-size:16px;line-height:1.55}
+.nk-newsletter .nk-letter-body p{font-size:14px;line-height:1.55}
+.nk-newsletter .nk-newsletter-launch{font-size:13px;margin:16px 0 8px}
+.nk-newsletter .nk-signature{font-size:12px;line-height:1.5;margin:0 0 18px}
+.nk-signature em{font-style:italic;font-weight:400}
+.nk-form-status:empty{display:none}
+.nk-newsletter .nk-small{margin-top:8px}
+.nk-newsletter .nk-privacy{margin-inline-start:8px;text-underline-offset:3px}
+@media(max-width:700px){.nk-newsletter h2{font-size:25px;margin-bottom:12px}.nk-newsletter .nk-newsletter-lead{font-size:14px}.nk-newsletter .nk-letter-body p{font-size:13px;line-height:1.5}.nk-newsletter p{margin-bottom:10px}.nk-newsletter .nk-signature{font-size:11px;margin-bottom:12px}.nk-newsletter .nk-newsletter-launch{font-size:12px;margin-top:12px}}
+
+.nk-newsletter-launch[hidden]{display:none!important}
+.nk-home-secondary nokmali-newsletter{scroll-margin-top:100px}

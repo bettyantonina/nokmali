@@ -1,0 +1,129 @@
+(() => {
+  'use strict';
+  const config = window.nokmaliExperience || {};
+  const en = document.documentElement.lang === 'en';
+  const events = new Set(['oracle_visit','card_drawn','card_downloaded','card_shared','amazon_journal_click','newsletter_signup_submitted','about_nokmali_clicked','oracle_link_clicked','physical_deck_interest']);
+  window.nokmaliTrack = (event, properties = {}) => {
+    if (!events.has(event) || navigator.doNotTrack === '1') return;
+    const client = window.posthog;
+    if (!client || client.has_opted_out_capturing?.() === true) return;
+    // Only controlled properties; never pass form fields, clipboard contents or reflections.
+    const safe = { language: en ? 'en' : 'de', surface: document.querySelector('.stage') ? 'oracle' : 'coaching' };
+    for (const key of ['card','method','source']) {
+      if (typeof properties[key] === 'string') safe[key] = properties[key].slice(0,100);
+    }
+    client.capture(event, safe);
+  };
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a[data-nokmali-event]');
+    if (link) window.nokmaliTrack(link.dataset.nokmaliEvent);
+  });
+  const season = config.journal;
+  const seasonal = !!(season?.enabled && Date.now() >= Date.parse(season.starts) && Date.now() < Date.parse(season.ends));
+  document.querySelectorAll('#toJournal').forEach(link => {
+    link.hidden = !seasonal;
+    if (seasonal) { link.href = season.amazonURL; link.dataset.nokmaliEvent = 'amazon_journal_click'; }
+  });
+  class Journal extends HTMLElement {
+    connectedCallback() {
+      if (!seasonal) { this.hidden = true; return; }
+      this.innerHTML = `<section class="nk-journal" aria-label="${en ? 'The Rauhnächte journal' : 'Das Rauhnächte-Journal'}">
+        <a class="nk-cover" href="${season.cover}" target="_blank" rel="noopener" aria-label="${en ? 'Enlarge journal cover (new tab)' : 'Journalcover vergrößern (neuer Tab)'}"><img src="${season.cover}" width="160" height="226" loading="lazy" alt="Die zwölf Nächte · Nokmali"></a>
+        <div class="nk-journal-copy"><h2>${en ? 'Your card is just the beginning.' : 'Deine Karte ist erst der Anfang.'}</h2>
+        <p>${en ? 'Give yourself twelve nights of creativity, reflection and connection with yourself.' : 'Schenke dir zwölf Nächte voller Kreativität, Reflexion und Begegnungen mit dir selbst.'}</p>
+        <h3>Die Zwölf Nächte</h3><p>${en ? 'A creative journal for your personal journey through the Rauhnächte. In German.' : 'Ein kreatives Journal für deine persönliche Reise durch die Rauhnächte.'}</p>
+        <p class="nk-small">${en ? 'The journey begins on 25 December.' : 'Die Reise beginnt am 25. Dezember.'}</p>
+        <a class="nk-link" data-nokmali-event="amazon_journal_click" href="${season.amazonURL}" target="_blank" rel="noopener noreferrer">${en ? 'Discover the journal' : 'Entdecke das Journal'} <span aria-hidden="true">↗</span></a></div>
+        <details class="nk-previews"><summary>${en ? 'A look inside' : 'Ein Blick ins Journal'}</summary><div>${season.previews.map((src,i) => `<a href="${src}" target="_blank" rel="noopener" aria-label="${en ? 'Enlarge interior page' : 'Innenseite vergrößern'} ${i+1} (${en ? 'new tab' : 'neuer Tab'})"><img src="${src}" loading="lazy" width="130" height="184" alt="${en ? 'Journal interior' : 'Journal-Innenseite'} · ${i ? (en ? 'Letter to myself' : 'Brief an mich selbst') : (en ? 'Three colours, one moment' : 'Drei Farben, ein Moment')}"></a>`).join('')}</div></details>
+      </section>`;
+    }
+  }
+  customElements.define('nokmali-journal', Journal);
+  class Newsletter extends HTMLElement {
+    async connectedCallback() {
+      const settings = config.newsletter;
+      const source = this.getAttribute('source');
+      const lang = en ? 'en' : 'de';
+      const embed = settings?.forms?.[`${lang}-${source}`];
+      if (!settings?.enabled || !embed || !settings.privacyURL?.[lang]) { this.hidden = true; return; }
+      // Only a reviewed, locally installed provider embed; retain its native submission flow.
+      const url = new URL(embed, location.href);
+      if (url.origin !== location.origin) { this.hidden = true; return; }
+      const launch = settings.launch;
+      const launchVisible = launch?.enabled && Date.now() < Date.parse(launch.until);
+      this.innerHTML = `<section class="nk-newsletter"><h2>${en ? 'The Art of Living a Little Deeper' : 'Die Kunst, das Leben tiefer zu erleben'}</h2>
+        <p class="nk-newsletter-lead">${en ? 'A little companionship throughout 2027. For a life with a little more calm, depth, curiosity and creativity.' : 'Eine kleine Begleitung durch das Jahr 2027. Für ein Leben mit etwas mehr Ruhe, Tiefe, Neugier und Kreativität.'}</p>
+        <div class="nk-letter-body"><p>${en ? 'Reflections, playful tools, little experiments, art and questions to carry into your week.' : 'Gedanken, spielerische Werkzeuge, kleine Experimente, Kunst und Fragen, die dich durch deine Woche begleiten dürfen.'}</p>
+        <p>${en ? 'Sometimes something to contemplate, sometimes something to try. Always an invitation to come a little closer to yourself and to life.' : 'Manchmal etwas zum Nachdenken, manchmal etwas zum Ausprobieren. Immer eine Einladung, dir selbst und dem Leben ein bisschen näherzukommen.'}</p></div>
+        <p class="nk-newsletter-launch" hidden></p>
+        <p class="nk-signature"><em>${en ? 'Helene · Certified Coach, Yoga Teacher &amp; Artist' : 'Helene · Zertifizierte Coachin, Yogalehrerin &amp; Künstlerin'}</em></p>
+        <div class="nk-form" aria-busy="true"></div><p class="nk-form-status" role="status">${en ? 'Loading signup form…' : 'Anmeldung wird geladen…'}</p>
+        <p class="nk-small">${en ? 'Free · Unsubscribe anytime' : 'Kostenlos · Jederzeit abbestellbar'}</p>
+        <p class="nk-small nk-consent">${en ? 'By signing up, you agree to receive personal letters from Helene via MailerLite. You can unsubscribe at any time.' : 'Mit deiner Anmeldung möchtest du persönliche Briefe von Helene über MailerLite erhalten. Du kannst dich jederzeit abmelden.'} <a class="nk-privacy">${en ? 'Privacy' : 'Datenschutz'}</a></p></section>`;
+      if (launchVisible && launch.invitation?.[lang]) {
+        const announcement = this.querySelector('.nk-newsletter-launch');
+        announcement.hidden = false;
+        announcement.textContent = launch.invitation[lang];
+      }
+      this.querySelector('.nk-privacy').href = settings.privacyURL[lang];
+      const mount = this.querySelector('.nk-form');
+      const status = this.querySelector('.nk-form-status');
+      try {
+        const response = await fetch(url);
+        if (!response.ok) throw new Error('Embed unavailable');
+        const html = await response.text();
+        const frame = document.createElement('iframe');
+        frame.title = en ? 'Letters from Helene · signup' : 'Briefe von Helene · Anmeldung';
+        // Isolation keeps emails away from the parent site's analytics/autocapture.
+        frame.setAttribute('sandbox','allow-scripts allow-forms allow-popups allow-same-origin');
+        frame.srcdoc = `<!doctype html><html lang="${lang}"><head><meta name="viewport" content="width=device-width, initial-scale=1"><style>body{margin:0;background:transparent;color:#203744;font-family:Avenir,system-ui,sans-serif}input,button{font:inherit;min-height:44px}input{max-width:100%;box-sizing:border-box;border:0;border-bottom:1px solid #bbc9c2;border-radius:0;background:transparent;color:inherit;padding:10px 0}button{cursor:pointer;border:1px solid #3e6258;border-radius:24px;padding:10px 18px;background:#3e6258;color:#f7f6f0}:focus-visible{outline:2px solid #3e6258;outline-offset:3px}a{color:#3e6258}</style></head><body>${html}</body></html>`;
+        frame.addEventListener('load', () => {
+          mount.setAttribute('aria-busy','false');
+          status.textContent = '';
+          const doc = frame.contentDocument;
+          if (!doc) return;
+          const labels = settings.labels?.[lang];
+          // Field copy is safe to adapt; MailerLite retains its own validation and submission.
+          doc.querySelectorAll('input[type="email"]').forEach(input => {
+            if (labels?.email) input.placeholder = labels.email;
+          });
+          // Optional explicit text-only marker in the provider embed: never replace button
+          // children wholesale, since provider loading/spinner markup must keep working.
+          doc.querySelectorAll('[data-nokmali-submit-label]').forEach(label => {
+            if (labels?.submit) label.textContent = labels.submit;
+          });
+          const resize = () => { frame.style.height = `${Math.max(120,doc.body.scrollHeight)}px`; };
+          const resizeObserver = new ResizeObserver(resize);
+          resizeObserver.observe(doc.body); resize();
+          this._resizeObserver = resizeObserver;
+          let accepted = false, attempted = false;
+          doc.addEventListener('submit', event => {
+            if (event.target instanceof frame.contentWindow.HTMLFormElement && event.target.checkValidity()) attempted = true;
+          }, true);
+          const observe = () => {
+            if (accepted || !attempted || !settings.submittedSelector) return;
+            const success = doc.querySelector(settings.submittedSelector);
+            if (success && success.getClientRects().length && getComputedStyle(success).visibility !== 'hidden') {
+              accepted = true;
+              status.textContent = en ? 'Please check your inbox and confirm your email address.' : 'Bitte schau in dein Postfach und bestätige deine E-Mail-Adresse.';
+              window.nokmaliTrack('newsletter_signup_submitted',{source});
+            }
+          };
+          const observer = new MutationObserver(observe);
+          observer.observe(doc.body,{subtree:true,attributes:true,childList:true});
+          this._submissionObserver = observer; observe();
+        });
+        mount.append(frame);
+      } catch {
+        mount.setAttribute('aria-busy','false');
+        status.textContent = en ? 'The signup form could not be loaded. Please try again later.' : 'Die Anmeldung konnte nicht geladen werden. Bitte versuche es später erneut.';
+      }
+    }
+    disconnectedCallback() {
+      this._resizeObserver?.disconnect();
+      this._submissionObserver?.disconnect();
+    }
+  }
+  customElements.define('nokmali-newsletter',Newsletter);
+  if (document.querySelector('.stage')) window.nokmaliTrack('oracle_visit');
+})();

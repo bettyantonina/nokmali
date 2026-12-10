@@ -301,6 +301,7 @@
     if (phase !== "choose" || selected === null) return;
     const i = selected, card = CARDS[i];
     setPhase("reveal");
+    window.nokmaliTrack?.("card_drawn", {card:card.title});
     table.inert = true; $("dock").inert = true; els.forEach(el => el.tabIndex = -1);
     $("rImg").src = card.image;
     $("rImg").alt = card.title;
@@ -379,6 +380,7 @@
     byId("download-card").hidden = true;
     byId("download-card").removeAttribute("href");
     byId("save-status").textContent = "";
+    byId("share-link-fallback").hidden = true;
   }
   async function prepareExport(card) {
     clearExport();
@@ -393,8 +395,17 @@
       const ctx = canvas.getContext("2d");
       if (card.fullDesign) {
         canvas.width = artwork.naturalWidth;
-        canvas.height = artwork.naturalHeight;
+        // Add a small paper signature BELOW the intact original image.
+        const signatureHeight = Math.max(32, Math.round(artwork.naturalWidth * .045));
+        canvas.height = artwork.naturalHeight + signatureHeight;
         ctx.drawImage(artwork, 0, 0);
+        ctx.fillStyle = "#E7ECE9";
+        ctx.fillRect(0, artwork.naturalHeight, canvas.width, signatureHeight);
+        ctx.fillStyle = "#42554e";
+        ctx.font = `${Math.round(signatureHeight * .42)}px sans-serif`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("nokmali.com", canvas.width / 2, artwork.naturalHeight + signatureHeight / 2);
       } else {
       ctx.fillStyle = "#f8f1e2";
       ctx.fillRect(0, 0, 1200, 1800);
@@ -449,23 +460,43 @@
         : t("Das Kartenbild konnte nicht erstellt werden. Bitte lade die Seite erneut.");
     }
   }
-  byId("save-card").addEventListener("click", async () => {
-    if (!exportFile && exportCard) await prepareExport(exportCard);
+  byId("download-card").addEventListener("click", () => {
+    window.nokmaliTrack?.("card_downloaded", {card:exportCard?.title, method:"download"});
+  });
+  byId("save-card").addEventListener("click", () => {
     if (!exportFile) return;
-    const files = [exportFile];
-    if (navigator.share && navigator.canShare && navigator.canShare({ files })) {
+    byId("download-card").click();
+    byId("save-status").textContent = LANGUAGE === 'en'
+      ? "If the image opens in your browser, touch and hold it to save. You can also open this page in your usual browser."
+      : "Falls sich das Bild im Browser öffnet, halte es zum Speichern gedrückt. Du kannst diese Seite auch in deinem üblichen Browser öffnen.";
+  });
+  byId("share-card").addEventListener("click", async () => {
+    const url = document.querySelector('link[rel="canonical"]').href;
+    const title = LANGUAGE === 'en' ? "A little moment for yourself · Nokmali" : "Ein kleiner Impuls für dich · Nokmali";
+    const status = byId("save-status");
+    byId("share-link-fallback").hidden = true;
+    // Export is prepared on reveal, keeping the native share call inside user activation.
+    if (navigator.share) {
       try {
-        await navigator.share({ files });
-        byId("save-status").textContent = "";
+        const payload = {title, text:title, url};
+        if (exportFile && navigator.canShare?.({files:[exportFile]})) payload.files = [exportFile];
+        await navigator.share(payload);
+        window.nokmaliTrack?.("card_shared",{card:exportCard?.title,method:payload.files ? "image" : "link"});
+        status.textContent = "";
+        return;
       } catch (error) {
         if (error.name === "AbortError") return;
-        byId("download-card").hidden = false;
-        byId("save-status").textContent = t("Teilen ist gerade nicht möglich. Du kannst das Bild herunterladen.");
+        // In-app browsers may expose share but reject it. Continue to link copying.
       }
-    } else {
-      byId("download-card").hidden = false;
-      byId("download-card").click();
-      byId("save-status").textContent = t("Du kannst das Kartenbild speichern und weiterschicken.");
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      status.textContent = LANGUAGE === 'en' ? "Oracle link copied." : "Orakel-Link kopiert.";
+      window.nokmaliTrack?.("card_shared",{card:exportCard?.title,method:"copy_link"});
+    } catch {
+      const input = byId("share-link-fallback");
+      input.value = url; input.hidden = false; input.focus(); input.select();
+      status.textContent = LANGUAGE === 'en' ? "Copy this link to share the oracle." : "Kopiere diesen Link, um das Orakel zu teilen.";
     }
   });
 
