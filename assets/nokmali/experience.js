@@ -72,19 +72,18 @@
       }
       const launch = settings.launch;
       const launchVisible = launch?.enabled && Date.now() < Date.parse(launch.until);
-      this.innerHTML = `<section class="nk-newsletter"><h2>${en ? 'The Art of Living a Little Deeper' : 'Die Kunst, das Leben tiefer zu erleben'}</h2>
-        <p class="nk-newsletter-lead">${en ? 'A little companionship throughout 2027. For a life with a little more calm, depth, curiosity and creativity.' : 'Eine kleine Begleitung durch das Jahr 2027. Für ein Leben mit etwas mehr Ruhe, Tiefe, Neugier und Kreativität.'}</p>
-        <div class="nk-letter-body"><p>${en ? 'Reflections, playful tools, little experiments, art and questions to carry into your week.' : 'Gedanken, spielerische Werkzeuge, kleine Experimente, Kunst und Fragen, die dich durch deine Woche begleiten dürfen.'}</p>
-        <p>${en ? 'Sometimes something to contemplate, sometimes something to try. Always an invitation to come a little closer to yourself and to life.' : 'Manchmal etwas zum Nachdenken, manchmal etwas zum Ausprobieren. Immer eine Einladung, dir selbst und dem Leben ein bisschen näherzukommen.'}</p></div>
-        <p class="nk-newsletter-launch" hidden></p>
-        <p class="nk-signature"><em>${en ? 'Helene · Certified Coach, Yoga Teacher &amp; Artist' : 'Helene · Zertifizierte Coachin, Yogalehrerin &amp; Künstlerin'}</em></p>
+      this.innerHTML = `<section class="nk-newsletter"><p class="nk-letter-eyebrow">${en ? 'Letters from Nokmali · 2027' : 'Briefe von Nokmali · 2027'}</p>
+        <h2>${en ? 'A little creative companionship for 2027. Free, and just for you.' : 'Lass dich 2027 kostenlos kreativ begleiten.'}</h2>
+        <p class="nk-newsletter-lead">${en ? 'For a life with a little more calm, depth, curiosity and creativity.' : 'Für ein Leben mit etwas mehr Ruhe, Tiefe, Neugier und Kreativität.'}</p>
+        <div class="nk-letter-body"><p>${en ? 'Personal letters with playful experiments, art, reflections and questions that bring you a little closer to yourself and to life.' : 'Persönliche Briefe mit spielerischen Experimenten, Kunst, Gedanken und Fragen, die dich dir selbst und dem Leben ein bisschen näherbringen.'}</p></div>
+        <p class="nk-signature"><em>${en ? 'From Helene · Certified Coach, Yoga Teacher &amp; Artist' : 'Von Helene · Zertifizierte Coachin, Yogalehrerin &amp; Künstlerin'}</em></p>
         <div class="nk-form" aria-busy="false"></div><p class="nk-form-status" id="nk-signup-status-${lang}-${source}" role="status"></p>
-        <p class="nk-small nk-newsletter-meta">${en ? 'Free · Unsubscribe anytime' : 'Kostenlos · Jederzeit abbestellbar'}</p>
+        <p class="nk-small nk-newsletter-meta"><span class="nk-newsletter-launch" hidden></span>${en ? 'By email · Unsubscribe anytime' : 'Per E-Mail · Jederzeit abbestellbar'}</p>
         <p class="nk-service-note" id="nk-signup-info-${lang}-${source}">${en ? 'Signup via MailerLite · Spam protection by Google reCAPTCHA.' : 'Anmeldung über MailerLite · Spamschutz mit Google reCAPTCHA.'}</p></section>`;
       if (launchVisible && launch.invitation?.[lang]) {
         const announcement = this.querySelector('.nk-newsletter-launch');
         announcement.hidden = false;
-        announcement.textContent = launch.invitation[lang];
+        announcement.textContent = launch.invitation[lang] + ' · ';
       }
       const mount = this.querySelector('.nk-form');
       const status = this.querySelector('.nk-form-status');

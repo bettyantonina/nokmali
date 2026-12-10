@@ -19,8 +19,8 @@ window.nokmaliExperience = {
       enabled: true,
       until: '2027-02-01T00:00:00+01:00',
       invitation: {
-        de: 'Ab Januar 2027 – in persönlichen Briefen von mir an dich.',
-        en: 'Starting in January 2027 – in personal letters from me to you.'
+        de: 'Ab Januar 2027',
+        en: 'Starting January 2027'
       }
     },
     // Copy these labels into each MailerLite form; preserve the provider's button markup.

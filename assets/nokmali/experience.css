@@ -54,3 +54,16 @@ nokmali-journal,nokmali-newsletter{display:block;min-width:0}nokmali-journal[hid
 .nk-newsletter .nk-service-note{margin:4px 0 0;font-size:11px;line-height:1.5;color:#42554e}.nk-newsletter .nk-newsletter-meta{margin:12px 0 0;font-size:12px}.nk-newsletter .nk-form-status:not(:empty){margin:10px 0;font-size:13px;line-height:1.5}
 .oracle-footer{align-items:center;justify-content:flex-end;gap:20px}.oracle-footer>span{margin-right:auto}.oracle-footer>a{display:inline-flex;align-items:center;min-height:44px}
 @media(max-width:600px){.nk-signup-form{flex-direction:column;align-items:flex-start;gap:12px}.nk-signup-form input{width:100%;flex:auto}.nk-signup-form .nk-newsletter-load{font-size:14px}.oracle-footer{gap:16px}}
+
+/* Compact invitation, shared by the oracle and coaching pages. */
+.nk-newsletter{max-width:620px;padding:28px 24px 22px;border:1px solid #bbc9c280;border-radius:16px;text-align:center}
+.nk-newsletter .nk-letter-eyebrow{font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:16px}
+.nk-newsletter h2{max-width:none;margin:0 auto 18px;font-size:clamp(25px,2.4vw,32px)}
+.nk-newsletter .nk-newsletter-lead{font-size:15px;margin-bottom:16px}
+.nk-newsletter .nk-letter-body p{font-size:15px;margin-bottom:18px}
+.nk-newsletter .nk-signature{margin-bottom:20px}
+.nk-newsletter .nk-signup-form{flex-direction:column;gap:12px;align-items:stretch}
+.nk-newsletter .nk-signup-form input{box-sizing:border-box;width:100%;padding:12px 14px;border:1px solid #bbc9c2;border-radius:8px;background:#f7f6f060}
+.nk-newsletter .nk-signup-form .nk-newsletter-load{width:100%;border-radius:8px}
+.nk-newsletter .nk-newsletter-meta .nk-newsletter-launch{font:inherit;margin:0}
+@media(max-width:600px){.nk-newsletter{padding:22px 16px 18px}.nk-newsletter h2{font-size:25px}.nk-newsletter .nk-newsletter-lead,.nk-newsletter .nk-letter-body p{font-size:13px;line-height:1.5}.nk-newsletter .nk-letter-eyebrow{font-size:10px;margin-bottom:12px}.nk-newsletter .nk-signature{font-size:11px}.nk-newsletter .nk-newsletter-meta{font-size:11px}}
