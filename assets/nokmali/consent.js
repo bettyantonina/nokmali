@@ -112,11 +112,13 @@
     if (action.dataset.action==='close') dialog.close();
   });
   // Every public page gets a permanent route back to the same choices.
-  const footer = document.querySelector('footer') || document.body.appendChild(Object.assign(document.createElement('footer'),{className:'nk-legal-footnote'}));
-  document.querySelectorAll('.oracle-privacy').forEach(link=>link.dataset.nkPrivacySettings='');
+  const footer = document.querySelector('.oracle-footer') || document.querySelector('footer') || document.body.appendChild(Object.assign(document.createElement('footer'),{className:'nk-legal-footnote'}));
   const preferences = document.createElement('button'); preferences.type='button'; preferences.className='nk-privacy-preferences'; preferences.dataset.nkPrivacySettings=''; preferences.textContent=de ? 'Datenschutzeinstellungen' : 'Privacy settings';
-  const target = document.querySelector('.foot-bottom') || footer;
-  target.append(preferences);
+  const legal=document.querySelector('.footer-legal');
+  const target=legal || document.querySelector('.foot-bottom') || footer;
+  if (legal) target.prepend(preferences); else target.append(preferences);
+  const startFooter=document.querySelector('.oracle-start-footer');
+  if (startFooter) startFooter.prepend(preferences.cloneNode(true));
   if (!allows('analytics') || !allows('marketing')) cleanup();
   if (!choice && !protectedSignal && document.querySelector('script[data-nk-consent]')) banner.hidden=false;
   activate('analytics'); activate('marketing');

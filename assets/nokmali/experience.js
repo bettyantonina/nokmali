@@ -18,6 +18,19 @@
     const link = event.target.closest('a[data-nokmali-event]');
     if (link) window.nokmaliTrack(link.dataset.nokmaliEvent);
   });
+  function invitation(kind, available) {
+    document.querySelectorAll(`[data-oracle-invitation="${kind}"]`).forEach(link => link.hidden=!available);
+    document.querySelectorAll('.reading-invitations').forEach(nav => nav.hidden=!nav.querySelector('a:not([hidden])'));
+  }
+  document.addEventListener('click', event => {
+    const link=event.target.closest('[data-oracle-invitation]');
+    if (!link || link.hidden) return;
+    const target=document.querySelector(link.getAttribute('href'));
+    if (!target || target.hidden) return;
+    event.preventDefault();
+    target.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+    target.focus({preventScroll:true});
+  });
   const season = config.journal;
   const seasonal = !!(season?.enabled && Date.now() >= Date.parse(season.starts) && Date.now() < Date.parse(season.ends));
   document.querySelectorAll('#toJournal').forEach(link => {
@@ -26,6 +39,7 @@
   });
   class Journal extends HTMLElement {
     connectedCallback() {
+      invitation('journal',seasonal);
       if (!seasonal) { this.hidden = true; return; }
       this.innerHTML = `<section class="nk-journal" aria-label="${en ? 'The Rauhnächte journal' : 'Das Rauhnächte-Journal'}">
         <a class="nk-cover" href="${season.cover}" target="_blank" rel="noopener" aria-label="${en ? 'Enlarge journal cover (new tab)' : 'Journalcover vergrößern (neuer Tab)'}"><img src="${season.cover}" width="160" height="226" loading="lazy" alt="Die zwölf Nächte · Nokmali"></a>
@@ -45,10 +59,17 @@
       const source = this.getAttribute('source');
       const lang = en ? 'en' : 'de';
       const embed = settings?.forms?.[`${lang}-${source}`];
+      if (source==='oracle') invitation('newsletter',false);
       if (!settings?.enabled || !embed || !settings.privacyURL?.[lang]) { this.hidden = true; return; }
       // Only a reviewed, locally installed provider embed; retain its native submission flow.
       const url = new URL(embed, location.href);
       if (url.origin !== location.origin) { this.hidden = true; return; }
+      this.hidden=false;
+      if (source==='oracle') {
+        if (!this.id) this.id='oracle-newsletter';
+        if (!this.hasAttribute('tabindex')) this.tabIndex=-1;
+        invitation('newsletter',true);
+      }
       const launch = settings.launch;
       const launchVisible = launch?.enabled && Date.now() < Date.parse(launch.until);
       this.innerHTML = `<section class="nk-newsletter"><h2>${en ? 'The Art of Living a Little Deeper' : 'Die Kunst, das Leben tiefer zu erleben'}</h2>
@@ -147,6 +168,7 @@
       });
     }
     disconnectedCallback() {
+      if (this.getAttribute('source')==='oracle') invitation('newsletter',false);
       this._resizeObserver?.disconnect();
       this._submissionObserver?.disconnect();
     }

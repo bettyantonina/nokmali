@@ -36,3 +36,14 @@ nokmali-journal,nokmali-newsletter{display:block;min-width:0}nokmali-journal[hid
 
 .nk-newsletter-launch[hidden]{display:none!important}
 .nk-home-secondary nokmali-newsletter{scroll-margin-top:100px}
+
+/* A visible next step within the reading, before visitors reach the inner scroll end. */
+.reading-invitations{display:flex;flex-wrap:wrap;align-items:center;gap:0 20px;margin-top:8px;padding-top:8px;border-top:1px solid var(--line);font-size:12px;line-height:1.4}
+.reading-invitations[hidden]{display:none!important}.reading-invitations a{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:var(--soft);text-underline-offset:4px}.reading-invitations a[hidden]{display:none!important}.reading-invitations a:hover{color:var(--ink)}
+#oracle-journal,#oracle-newsletter{scroll-margin-block-start:18px}
+.oracle-start-footer{position:absolute;right:max(18px,env(safe-area-inset-right));bottom:env(safe-area-inset-bottom);font-size:12px;line-height:1.5}.oracle-start-footer .oracle-privacy{color:var(--soft)}
+.stage:not([data-phase="reveal"]) .dock{padding-bottom:max(54px,calc(env(safe-area-inset-bottom) + 44px))}
+.stage[data-phase="reveal"] .oracle-start-footer{display:none}
+@media(max-width:700px){.reading-invitations{gap:0 16px}.oracle-start-footer{right:max(14px,env(safe-area-inset-right))}}
+
+.oracle-start-footer{display:flex;align-items:center;gap:14px;color:var(--soft)}.oracle-start-footer .nk-privacy-preferences{padding-inline:0;color:var(--soft)}

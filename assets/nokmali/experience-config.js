@@ -10,10 +10,10 @@ window.nokmaliExperience = {
     previews: ['/assets/journal/creative-page.jpg', '/assets/journal/letter-page.jpg']
   },
   newsletter: {
-    // Supplied by Helene; verify and configure in MailerLite before launch.
+    // Configured in MailerLite; Helene confirmed a real reply reached this inbox.
     replyTo: 'hello.nokmali@gmail.com',
-    replyToVerified: false,
-    enabled: false, // Privacy pages are drafts; final details and live confirmation test are pending.
+    replyToVerified: true,
+    enabled: false, // Hosted signup, confirmation, reply and unsubscribe passed; website embed and account privacy checks remain.
     // Launch copy disappears automatically from February; set enabled:false to remove earlier.
     launch: {
       enabled: true,

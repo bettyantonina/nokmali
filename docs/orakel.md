@@ -22,3 +22,9 @@ The shared seasonal journal component appears below the complete revealed readin
 ## Coaching connection
 
 The original bowl logo and Nokmali name form one homepage link with a quiet, underlined “Über Nokmali” / “About Nokmali” label beneath the name. German links to `/de/`; English links to `/`. The shared styling retains a compact mobile header and visible keyboard focus.
+
+## Reading discovery and legal links
+
+The revealed reading includes quiet journal/newsletter links immediately below its fixed actions, so desktop visitors do not need to discover a separate outer scroll area. Each link scrolls to and focuses the matching section; reduced motion uses immediate scrolling. Journal links follow the seasonal switch, and the letters link appears only when that language/source newsletter component is configured and enabled (including the local preview). The oracle opening screen places the legal links at the lower right. Datenschutz/Privacy opens the notice directly; the separate privacy-settings control opens consent choices. Coaching homepages group both legal controls at the lower-right footer edge.
+
+Verified in German and English at 320, 375, 390, 430, 768, 1024 and 1440px: no footer/action overlap or horizontal overflow; desktop reading links and existing actions fit within the viewport, with at least 100px of definition area. The local German preview's letters link moves keyboard focus to the actual newsletter and makes its service-permission control reachable. Disabled English signup remains unlinked. No subscriptions were submitted and no JavaScript runtime exceptions occurred.

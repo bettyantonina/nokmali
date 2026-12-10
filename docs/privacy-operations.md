@@ -48,3 +48,16 @@ A PostHog integration was found but is not installed/connected as of this work. 
 Do not remove the privacy draft notice or enable newsletter signup merely because the UI tests pass. Finish the real provider settings and email-flow checks above, record the results and update the public retention/recipient details to match. Keep the code in the review branch until these release requirements are resolved. Main/deployment is not automatically authorised by this implementation.
 
 Regression test: `python3 scripts/check_privacy_controls.py --base-url http://127.0.0.1:8765 --cdp-url http://127.0.0.1:9338` (requires the existing development dependency `websocket-client`, a local preview server and Chromium remote debugging). It blocks optional vendor requests while checking whether requests would occur. It does not submit email, create appointments, change provider accounts or send newsletters. It covers both languages at seven widths, separate category choices, rejection, withdrawal, expiry, GPC, blocked-default public routes and absence of runtime exceptions.
+
+
+## Owner-confirmed MailerLite checks
+
+Helene reports the following completed checks in the guided setup:
+
+- Disabled **Track opens** in MailerLite's default settings. This is owner-reported; The supplied campaign-details screenshot also shows **Track opens**, **UTM tags** and **Track links** off for that test campaign; this does not establish click-tracking defaults for every future campaign.
+- Enabled a custom reply-to of **hello.nokmali@gmail.com** and saved it. Helene sent a reply to the received test campaign and confirmed that it arrived.
+- Submitted the German oracle form using its MailerLite **Share URL**, received the confirmation email, clicked the confirmation link and verified that the test subscriber is **Active** in the German oracle group. This verifies the provider-hosted signup/confirmation flow, not the embedded website flow.
+
+- Sent a one-recipient campaign to the test group. Helene clicked its real unsubscribe link, observed zero active subscribers in that group, and confirmed the recipient appears under **All subscribers → Unsubscribed**. The unsubscribe check passed.
+
+Do not repeat these completed steps. No test subscriber address is recorded here. The provider-hosted signup, confirmation, reply and recipient unsubscribe checks are complete, based on the owner's reports and screenshots. Website embed/CAPTCHA testing still needs to be completed on a permitted preview or deployed site. Provider retention/contract settings remain unverified. Signup remains disabled in website configuration; no broadcast or welcome automation was sent by this agent.

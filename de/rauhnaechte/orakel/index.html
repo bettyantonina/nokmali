@@ -15,12 +15,12 @@
   <script src="./cards.js?v=27" defer></script>
   <script src="./orakel.js?v=31" defer></script>
   <script src="/de/rauhnaechte/journal-analytics.js?v=3" type="text/plain" data-nk-consent="analytics"></script>
-  <link rel="stylesheet" href="/assets/nokmali/experience.css?v=2">
+  <link rel="stylesheet" href="/assets/nokmali/experience.css?v=3">
   <script src="/assets/nokmali/experience-config.js?v=4" defer></script>
-  <script src="/assets/nokmali/experience.js?v=4" defer></script>
-<link rel="stylesheet" href="/assets/nokmali/legal-links.css?v=1">
+  <script src="/assets/nokmali/experience.js?v=5" defer></script>
+<link rel="stylesheet" href="/assets/nokmali/legal-links.css?v=2">
 <link rel="stylesheet" href="/assets/nokmali/consent.css?v=1">
-<script src="/assets/nokmali/consent.js?v=1" defer></script>
+<script src="/assets/nokmali/consent.js?v=2" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#hit">Zum Kartendeck</a>
@@ -45,8 +45,9 @@
 <div class="dock" id="dock">
 <ol class="steps" id="steps" aria-hidden="true"><li data-s="deck">Mischen</li><li data-s="choose">Wählen</li><li data-s="reveal">Lesen</li></ol>
 <p class="say" id="say" role="status" aria-live="polite"></p>
-<div class="actions" id="actions"><button class="pill" id="browse-deck" type="button" aria-haspopup="dialog">Alle Karten ansehen</button><a class="oracle-privacy" href="/de/datenschutz/">Datenschutz</a></div>
+<div class="actions" id="actions"><button class="pill" id="browse-deck" type="button" aria-haspopup="dialog">Alle Karten ansehen</button></div>
 </div>
+<footer class="oracle-start-footer"><a class="oracle-privacy" href="/de/datenschutz/">Datenschutz</a></footer>
 <section class="reading" id="reading" hidden aria-labelledby="rTitle">
 <div class="slot" id="slot"><div class="flip" id="flip"><div class="face back"></div><div class="face front"><img id="rImg" alt=""></div></div></div>
 <button class="cue" id="cue" type="button">Lesen<span aria-hidden="true">↓</span></button>
@@ -56,10 +57,14 @@
 <div class="text" id="rText" tabindex="0" aria-label="Beschreibung der Karte"></div>
 <div class="impulse" id="rImpulse"><p class="eyebrow" id="rLabel">Impuls</p><p id="rIntention"></p></div>
 <div class="actions"><button class="btn" id="again" type="button">Noch eine Karte ziehen ↻</button><button class="btn ghost" id="save-card" type="button" disabled>Bild herunterladen</button><button class="btn ghost" id="share-card" type="button">Karte teilen</button><a class="btn ghost" id="download-card" hidden>Bild herunterladen</a></div>
+<nav class="reading-invitations" aria-label="Weiter entdecken" hidden>
+<a href="#oracle-journal" data-oracle-invitation="journal" hidden>Das Journal entdecken <span aria-hidden="true">→</span></a>
+<a href="#oracle-newsletter" data-oracle-invitation="newsletter" hidden>Persönliche Briefe von Helene <span aria-hidden="true">→</span></a>
+</nav>
 <input class="share-link-fallback" id="share-link-fallback" type="url" readonly hidden aria-label="Orakel-Link zum Kopieren"><p class="save-status" id="save-status" role="status"></p></article>
 <div class="oracle-followup">
-<nokmali-journal></nokmali-journal>
-<nokmali-newsletter source="oracle"></nokmali-newsletter>
+<nokmali-journal id="oracle-journal" tabindex="-1"></nokmali-journal>
+<nokmali-newsletter source="oracle" id="oracle-newsletter" tabindex="-1"></nokmali-newsletter>
 <p class="nk-return"><strong>Ein neuer Tag, eine neue Perspektive.</strong>Komm wieder, wann immer dir nach einem kleinen Impuls ist.</p>
 <footer class="oracle-footer"><span>© Nokmali</span><a href="/de/datenschutz/">Datenschutz</a><a href="/de/" data-nokmali-event="about_nokmali_clicked">Über Nokmali</a></footer>
 </div>
