@@ -78,57 +78,69 @@
         <p>${en ? 'Sometimes something to contemplate, sometimes something to try. Always an invitation to come a little closer to yourself and to life.' : 'Manchmal etwas zum Nachdenken, manchmal etwas zum Ausprobieren. Immer eine Einladung, dir selbst und dem Leben ein bisschen näherzukommen.'}</p></div>
         <p class="nk-newsletter-launch" hidden></p>
         <p class="nk-signature"><em>${en ? 'Helene · Certified Coach, Yoga Teacher &amp; Artist' : 'Helene · Zertifizierte Coachin, Yogalehrerin &amp; Künstlerin'}</em></p>
-        <div class="nk-form" aria-busy="true"></div><p class="nk-form-status" role="status">${en ? 'Loading signup form…' : 'Anmeldung wird geladen…'}</p>
-        <p class="nk-small">${en ? 'Free · Unsubscribe anytime' : 'Kostenlos · Jederzeit abbestellbar'}</p>
-        <p class="nk-small nk-consent">${en ? 'By signing up, you agree to receive personal letters from Helene via MailerLite. You can unsubscribe at any time.' : 'Mit deiner Anmeldung möchtest du persönliche Briefe von Helene über MailerLite erhalten. Du kannst dich jederzeit abmelden.'} <a class="nk-privacy">${en ? 'Privacy' : 'Datenschutz'}</a></p></section>`;
+        <div class="nk-form" aria-busy="false"></div><p class="nk-form-status" id="nk-signup-status-${lang}-${source}" role="status"></p>
+        <p class="nk-small nk-newsletter-meta">${en ? 'Free · Unsubscribe anytime' : 'Kostenlos · Jederzeit abbestellbar'}</p>
+        <p class="nk-service-note" id="nk-signup-info-${lang}-${source}">${en ? 'Signup via MailerLite · Spam protection by Google reCAPTCHA.' : 'Anmeldung über MailerLite · Spamschutz mit Google reCAPTCHA.'}</p></section>`;
       if (launchVisible && launch.invitation?.[lang]) {
         const announcement = this.querySelector('.nk-newsletter-launch');
         announcement.hidden = false;
         announcement.textContent = launch.invitation[lang];
       }
-      this.querySelector('.nk-privacy').href = settings.privacyURL[lang];
       const mount = this.querySelector('.nk-form');
       const status = this.querySelector('.nk-form-status');
-      mount.setAttribute('aria-busy','false');
-      status.textContent = en ? 'Allow MailerLite and Google reCAPTCHA to load for signup and spam protection? They receive connection and browser information. This choice is optional; you can close the form at any time.' : 'Dürfen MailerLite und Google reCAPTCHA für Anmeldung und Spamschutz laden? Sie erhalten Verbindungs- und Browserinformationen. Die Wahl ist freiwillig; du kannst das Formular jederzeit schließen.';
-      const load = document.createElement('button');
-      load.type='button'; load.className='nk-newsletter-load';
-      load.textContent=en ? 'Allow signup services' : 'Formulardienste erlauben';
-      mount.append(load);
-      const closeForm=document.createElement('button');
-      closeForm.type='button'; closeForm.className='nk-privacy-preferences';closeForm.hidden=true;
-      closeForm.textContent=en ? 'Close form / withdraw service permission' : 'Formular schließen / Erlaubnis widerrufen';
-      mount.append(closeForm);
+      // The email field is local. Provider services load only on a valid signup action.
+      const form=document.createElement('form');form.className='nk-signup-form';
+      const email=document.createElement('input');
+      email.type='email';email.name='newsletter-email';email.required=true;email.autocomplete='email';
+      email.placeholder=settings.labels?.[lang]?.email || (en ? 'Your email address' : 'Deine E-Mail-Adresse');
+      email.setAttribute('aria-label',email.placeholder);
+      email.setAttribute('aria-describedby',`nk-signup-info-${lang}-${source} nk-signup-status-${lang}-${source}`);
+      const load=document.createElement('button');load.type='submit';load.className='nk-newsletter-load';
+      load.textContent=settings.labels?.[lang]?.submit || (en ? "I'd love to join" : 'Ich möchte dabei sein');
+      form.append(email,load);mount.append(form);
+      const closeForm=document.createElement('button');closeForm.type='button';closeForm.className='nk-form-close';closeForm.hidden=true;
+      closeForm.textContent=en ? 'Cancel' : 'Abbrechen';mount.append(closeForm);
+      let opening=false,version=0,request;
       closeForm.addEventListener('click',()=>{
+        version++;request?.abort();opening=false;
         mount.querySelector('iframe')?.remove();
         this._resizeObserver?.disconnect();this._submissionObserver?.disconnect();
-        closeForm.hidden=true;load.hidden=false;load.disabled=false;
-        status.textContent=en ? 'Form closed. No more embedded signup services are loaded. This does not unsubscribe an existing email subscription.' : 'Formular geschlossen. Eingebettete Anmeldedienste sind nicht mehr aktiv. Ein bestehendes E-Mail-Abonnement wird dadurch nicht abgemeldet.';
-        load.focus();
+        mount.setAttribute('aria-busy','false');form.hidden=false;load.disabled=false;closeForm.hidden=true;
+        status.textContent='';email.focus();
       });
-      load.addEventListener('click', async () => {
-      load.disabled=true; mount.setAttribute('aria-busy','true');
-      status.textContent=en ? 'Loading signup form…' : 'Anmeldung wird geladen…';
-      try {
-        const response = await fetch(url, {cache:'no-cache'});
+      form.addEventListener('submit',async event=>{
+        event.preventDefault();
+        if (opening || !form.reportValidity()) return;
+        opening=true;const current=++version;request=new AbortController();
+        load.disabled=true;closeForm.hidden=false;mount.setAttribute('aria-busy','true');
+        status.textContent=en ? 'Preparing the signup and spam check…' : 'Anmeldung und Spamschutz werden vorbereitet…';
+        try {
+        const response=await fetch(url,{cache:'no-cache',signal:request.signal});
         if (!response.ok) throw new Error('Embed unavailable');
-        const html = await response.text();
+        const html=await response.text();
+        if (current!==version || !this.isConnected) return;
         const frame = document.createElement('iframe');
         frame.title = en ? 'Letters from Helene · signup' : 'Briefe von Helene · Anmeldung';
+        frame.hidden=true;
         // Isolation keeps emails away from the parent site's analytics/autocapture.
         frame.setAttribute('sandbox','allow-scripts allow-forms allow-popups allow-same-origin');
-        frame.srcdoc = `<!doctype html><html lang="${lang}"><head><meta name="viewport" content="width=device-width, initial-scale=1"><script>window.addEventListener('error',function(event){var src=event.target&&event.target.src;if(src&&(src.indexOf('groot.mailerlite.com')!==-1||src.indexOf('google.com/recaptcha')!==-1))document.documentElement.dataset.nkProviderError='true';},true);</script><link rel="stylesheet" href="/assets/nokmali/local-fonts.css?v=1"><style>body{margin:0;background:transparent;color:#203744;font-family:Avenir,system-ui,sans-serif}input,button{font:inherit;min-height:44px}input{max-width:100%;box-sizing:border-box;border:0;border-bottom:1px solid #bbc9c2;border-radius:0;background:transparent;color:inherit;padding:10px 0}button{cursor:pointer;border:1px solid #3e6258;border-radius:24px;padding:10px 18px;background:#3e6258;color:#f7f6f0}:focus-visible{outline:2px solid #3e6258;outline-offset:3px}a{color:#3e6258}</style></head><body>${html}</body></html>`;
+        frame.srcdoc = `<!doctype html><html lang="${lang}"><head><meta name="viewport" content="width=device-width, initial-scale=1"><script>window.addEventListener('error',function(event){var src=event.target&&event.target.src;if(src&&(src.indexOf('groot.mailerlite.com')!==-1||src.indexOf('google.com/recaptcha')!==-1))document.documentElement.dataset.nkProviderError='true';},true);</script><link rel="stylesheet" href="/assets/nokmali/local-fonts.css?v=1"><style>body{margin:0;background:transparent;color:#203744;font-family:Avenir,system-ui,sans-serif}input,button{font:inherit;min-height:44px}input{max-width:100%;box-sizing:border-box;border:0;border-bottom:1px solid #bbc9c2;border-radius:0;background:transparent;color:inherit;padding:10px 0}button{cursor:pointer;border:1px solid #3e6258;border-radius:24px;padding:10px 18px;background:#3e6258;color:#f7f6f0}:focus-visible{outline:2px solid #3e6258;outline-offset:3px}a{color:#3e6258}.ml-form-embedContainer .ml-form-embedWrapper.embedForm{max-width:100%!important;width:100%!important;background:transparent!important}.ml-form-embedContainer .ml-form-embedBody,.ml-form-embedContainer .ml-form-successBody{padding:0!important}.ml-form-embedContainer .ml-form-embedSubmit button{min-height:44px}</style></head><body>${html}</body></html>`;
         frame.addEventListener('load', () => {
+          if (current!==version || !this.isConnected) {frame.remove();return;}
+          opening=false;
           mount.setAttribute('aria-busy','false');
           status.textContent = '';
           const doc = frame.contentDocument;
           if (!doc) return;
           if (doc.documentElement.dataset.nkProviderError === 'true') {
-            frame.remove(); load.hidden=false; load.disabled=false;closeForm.hidden=true;
+            frame.remove();form.hidden=false;load.disabled=false;closeForm.hidden=true;
             status.textContent=en ? 'The signup service or spam check could not load. Check your connection or browser settings and try again.' : 'Der Anmeldedienst oder Spamschutz konnte nicht geladen werden. Prüfe deine Verbindung oder Browsereinstellungen und versuche es erneut.';
             return;
           }
           const labels = settings.labels?.[lang];
+          frame.hidden=false;form.hidden=true;
+          const providerEmail=doc.querySelector('input[type="email"]');
+          if (providerEmail) {providerEmail.value=email.value;providerEmail.dispatchEvent(new frame.contentWindow.Event('input',{bubbles:true}));}
           // Field copy is safe to adapt; MailerLite retains its own validation and submission.
           doc.querySelectorAll('input[type="email"]').forEach(input => {
             if (labels?.email) input.placeholder = labels.email;
@@ -151,6 +163,7 @@
             const success = doc.querySelector(settings.submittedSelector);
             if (success && success.getClientRects().length && getComputedStyle(success).visibility !== 'hidden') {
               accepted = true;
+              email.value='';
               status.textContent = en ? 'Please check your inbox and confirm your email address.' : 'Bitte schau in dein Postfach und bestätige deine E-Mail-Adresse.';
               window.nokmaliTrack('newsletter_signup_submitted',{source});
             }
@@ -159,12 +172,12 @@
           observer.observe(doc.body,{subtree:true,attributes:true,childList:true});
           this._submissionObserver = observer; observe();
         });
-        mount.append(frame); load.hidden=true;closeForm.hidden=false;
-      } catch {
-        mount.setAttribute('aria-busy','false');
-        load.disabled=false;
-        status.textContent = en ? 'The signup form could not be loaded. Please try again later.' : 'Die Anmeldung konnte nicht geladen werden. Bitte versuche es später erneut.';
-      }
+        mount.append(frame);
+        } catch (error) {
+          if (current!==version || error.name==='AbortError') return;
+          opening=false;mount.setAttribute('aria-busy','false');load.disabled=false;form.hidden=false;closeForm.hidden=true;
+          status.textContent=en ? 'The signup form could not load. Please try again.' : 'Die Anmeldung konnte nicht geladen werden. Bitte versuche es erneut.';
+        }
       });
     }
     disconnectedCallback() {

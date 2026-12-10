@@ -47,3 +47,10 @@ nokmali-journal,nokmali-newsletter{display:block;min-width:0}nokmali-journal[hid
 @media(max-width:700px){.reading-invitations{gap:0 16px}.oracle-start-footer{right:max(14px,env(safe-area-inset-right))}}
 
 .oracle-start-footer{display:flex;align-items:center;gap:14px;color:var(--soft)}.oracle-start-footer .nk-privacy-preferences{padding-inline:0;color:var(--soft)}
+
+/* The invitation starts with an email address, not a technical permission screen. */
+.nk-signup-form{display:flex;align-items:stretch;gap:12px;margin:6px 0 0}.nk-signup-form input{flex:1;min-width:0;min-height:48px;padding:10px 0;border:0;border-bottom:1px solid #8a9e94;border-radius:0;background:transparent;color:var(--ink,#203744);font:inherit;font-size:16px}.nk-signup-form input::placeholder{color:#42554e;opacity:.85}.nk-signup-form .nk-newsletter-load{flex-shrink:0;min-height:48px;padding:10px 20px;background:#3e6258;color:#f7f6f0;font-size:14px}.nk-signup-form .nk-newsletter-load:hover{background:#304d48}.nk-signup-form button:disabled{opacity:.65;cursor:wait}.nk-signup-form :focus-visible{outline:2px solid #3e6258;outline-offset:4px}
+.nk-form iframe[hidden],.nk-signup-form[hidden],.nk-form-close[hidden]{display:none!important}.nk-form-close{display:block;margin:10px 0 0;padding:0;min-height:44px;border:0;background:none;color:#42554e;font:inherit;font-size:12px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.nk-newsletter .nk-service-note{margin:4px 0 0;font-size:11px;line-height:1.5;color:#42554e}.nk-newsletter .nk-newsletter-meta{margin:12px 0 0;font-size:12px}.nk-newsletter .nk-form-status:not(:empty){margin:10px 0;font-size:13px;line-height:1.5}
+.oracle-footer{align-items:center;justify-content:flex-end;gap:20px}.oracle-footer>span{margin-right:auto}.oracle-footer>a{display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:600px){.nk-signup-form{flex-direction:column;align-items:flex-start;gap:12px}.nk-signup-form input{width:100%;flex:auto}.nk-signup-form .nk-newsletter-load{font-size:14px}.oracle-footer{gap:16px}}

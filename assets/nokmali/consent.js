@@ -111,14 +111,15 @@
     if (action.dataset.action==='save') save(dialog.querySelector('[name=analytics]').checked,dialog.querySelector('[name=marketing]').checked);
     if (action.dataset.action==='close') dialog.close();
   });
-  // Every public page gets a permanent route back to the same choices.
-  const footer = document.querySelector('.oracle-footer') || document.querySelector('footer') || document.body.appendChild(Object.assign(document.createElement('footer'),{className:'nk-legal-footnote'}));
-  const preferences = document.createElement('button'); preferences.type='button'; preferences.className='nk-privacy-preferences'; preferences.dataset.nkPrivacySettings=''; preferences.textContent=de ? 'Datenschutzeinstellungen' : 'Privacy settings';
-  const legal=document.querySelector('.footer-legal');
-  const target=legal || document.querySelector('.foot-bottom') || footer;
-  if (legal) target.prepend(preferences); else target.append(preferences);
-  const startFooter=document.querySelector('.oracle-start-footer');
-  if (startFooter) startFooter.prepend(preferences.cloneNode(true));
+  // One footer privacy control opens both the notice link and cookie choices.
+  const footer=document.querySelector('.oracle-footer') || document.querySelector('footer') || document.body.appendChild(Object.assign(document.createElement('footer'),{className:'nk-legal-footnote'}));
+  const links=document.querySelectorAll('footer a[href="/privacy/"],footer a[href="/de/datenschutz/"]');
+  if (links.length) {
+    links.forEach(link=>{link.dataset.nkPrivacySettings='';link.setAttribute('aria-haspopup','dialog');});
+  } else {
+    const preferences=document.createElement('button');preferences.type='button';preferences.className='nk-privacy-preferences';preferences.dataset.nkPrivacySettings='';
+    preferences.textContent=de ? 'Datenschutzeinstellungen' : 'Privacy settings';footer.append(preferences);
+  }
   if (!allows('analytics') || !allows('marketing')) cleanup();
   if (!choice && !protectedSignal && document.querySelector('script[data-nk-consent]')) banner.hidden=false;
   activate('analytics'); activate('marketing');
