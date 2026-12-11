@@ -62,3 +62,12 @@ Helene reports the following completed checks in the guided setup:
 - Sent a one-recipient campaign to the test group. Helene clicked its real unsubscribe link, observed zero active subscribers in that group, and confirmed the recipient appears under **All subscribers → Unsubscribed**. The unsubscribe check passed.
 
 Do not repeat these completed steps. No test subscriber address is recorded here. The provider-hosted signup, confirmation, reply and recipient unsubscribe checks are complete, based on the owner's reports and screenshots. Website embed/CAPTCHA testing still needs to be completed on a permitted preview or deployed site. Provider retention/contract settings remain unverified. Signup remains disabled in website configuration; no broadcast or welcome automation was sent by this agent.
+
+
+## Hosted CAPTCHA diagnostic (owner-approved test publication)
+
+Only `/newsletter-test/index.html` and `/newsletter-test/form.html` were published from an isolated checkout of main in commits e1d58da and f8664f1. Existing production pages were unchanged. The page is unlinked and noindex; provider services load on opening the test form. No submission was made by the agent.
+
+Actual live browser checks found the CAPTCHA rejected `iframe.srcdoc` on nokmali.com as well as local previews. Serving the same native form in a same-origin `iframe.src` document at `/newsletter-test/form.html` displayed the normal checkbox without the invalid-domain error. The main review-branch signup component still uses srcdoc and MUST be changed to a real document URL before launch; mocked success tests did not detect this provider restriction. Do not claim the embedded production flow is verified until this correction and the owner's actual inbox-confirmation test are complete.
+
+Live diagnostic URL: https://nokmali.com/newsletter-test/?v=f8664f1 . Awaiting owner submission/confirmation result. Main now includes these isolated test commits; preserve them or remove deliberately when preparing the full release rather than force-pushing the older review history over main.
