@@ -27,7 +27,7 @@ A PostHog integration was found but is not installed/connected as of this work. 
 1. Open **Account settings → Default settings** and disable **Track opens**, if available. Confirm that it is also off in each future campaign before sending. This website cannot set that toggle.
 2. Review click tracking separately: disabling opens does **not** disable clicks. The current [MailerLite guidance](https://www.mailerlite.com/help/how-to-enable-and-disable-tracking) says clicks remain tracked. Check the actual account capabilities or ask MailerLite support about disabling individual click tracking. If the selected service keeps it, describe it accurately and obtain the appropriate consent before sending; do not promise “no click tracking” on the basis of an open-tracking toggle.
 3. Keep the German oracle form’s **Double opt-in** toggle on. The owner screenshot showed it enabled. Verify sender and reply-to as `hello.nokmali@gmail.com`. Configure the provider's post-confirmation screen with the January launch text, if the account allows editing; never copy that into submission-success text. Current default confirmation content was locked in the owner's UI.
-4. Review the MailerLite DPA, provider entity/region and retention/deletion controls. Decide how long unconfirmed submissions are retained, how consent evidence is retained and how unsubscribe/suppression records are handled. Do not delete suppression information without considering re-import prevention. Record the actual chosen settings/process; no deletion automation has been installed by this task.
+4. Review the MailerLite DPA, provider entity/region and retention/deletion controls. Apply the owner-supplied newsletter policy recorded below and verify provider-side deletion, consent-evidence and suppression behaviour. Do not delete suppression information without considering re-import prevention. Record the actual chosen settings/process; no deletion automation has been installed by this task.
 5. On a preview with this form enabled, manually complete the CAPTCHA using a test address you control, submit once, check the inbox and confirm. Verify the correct subscriber group in MailerLite and the configured reply-to. Test unsubscribe using a provider-generated test message with its genuine unsubscribe link, not an invented URL. Do not send a broadcast or activate a welcome automation as part of this test. A mocked callback is not a delivery/confirmation/unsubscribe test.
 6. Provide the remaining three source/language form embeds when ready. Each source without its own configuration remains hidden; the configured German oracle can open independently once verified.
 
@@ -71,3 +71,17 @@ Only `/newsletter-test/index.html` and `/newsletter-test/form.html` were publish
 Actual live browser checks found the CAPTCHA rejected `iframe.srcdoc` on nokmali.com as well as local previews. Serving the same native form in a same-origin `iframe.src` document at `/newsletter-test/form.html` displayed the normal checkbox without the invalid-domain error. The main review-branch signup component still uses srcdoc and MUST be changed to a real document URL before launch; mocked success tests did not detect this provider restriction. Do not claim the embedded production flow is verified until this correction and the owner's actual inbox-confirmation test are complete.
 
 Live diagnostic URL: https://nokmali.com/newsletter-test/?v=f8664f1 . Awaiting owner submission/confirmation result. Main now includes these isolated test commits; preserve them or remove deliberately when preparing the full release rather than force-pushing the older review history over main.
+
+
+## Owner-supplied newsletter retention policy
+
+- Review unconfirmed registrations manually every month. For registrations still unconfirmed after 30 days, review the filtered list carefully and use MailerLite’s Forget action. Do not select active subscribers or unsubscribe/suppression records in that cleanup. No automatic task or deletion has been configured. A monthly check means removal at the next review after day 30, not guaranteed deletion on day 30.
+- Confirmed subscriptions: until unsubscribe.
+- Consent records: while subscribed, then only as needed to demonstrate compliance; periodically review continued need.
+- Unsubscribed addresses: retain minimum suppression information as needed to prevent unwanted resubscription/mail. Do not include these records in the unconfirmed-registration Forget cleanup.
+
+These are the owner’s chosen business criteria, not statutory deadlines or verified provider retention/backup settings. MailerLite contract and provider-side deletion details remain to be checked.
+
+The owner reports completing signup and inbox confirmation on the hosted test page and seeing the address in Subscribers. Active status was not explicitly reconfirmed in the latest reply. Earlier reply and unsubscribe tests remain complete. The final review-branch component still needs the real-document CAPTCHA correction before release.
+
+Latest account screenshots show Campaigns defaults for Track opens, E-commerce link tracking and Google Analytics tracking unchecked. This does not establish Built-in emails or Automations settings, nor all individual link-tracking defaults.
