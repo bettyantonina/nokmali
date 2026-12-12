@@ -13,7 +13,7 @@ window.nokmaliExperience = {
     // Configured in MailerLite; Helene confirmed a real reply reached this inbox.
     replyTo: 'hello.nokmali@gmail.com',
     replyToVerified: true,
-    enabled: false, // Hosted signup, confirmation, reply and unsubscribe passed; website embed and account privacy checks remain.
+    enabled: true, // German oracle only; hosted signup, confirmation, reply and unsubscribe tested by owner.
     // Launch copy disappears automatically from February; set enabled:false to remove earlier.
     launch: {
       enabled: true,
