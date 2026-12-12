@@ -116,14 +116,15 @@
         try {
         const response=await fetch(url,{cache:'no-cache',signal:request.signal});
         if (!response.ok) throw new Error('Embed unavailable');
-        const html=await response.text();
+        await response.text();
         if (current!==version || !this.isConnected) return;
         const frame = document.createElement('iframe');
         frame.title = en ? 'Letters from Helene · signup' : 'Briefe von Helene · Anmeldung';
         frame.hidden=true;
         // Isolation keeps emails away from the parent site's analytics/autocapture.
         frame.setAttribute('sandbox','allow-scripts allow-forms allow-popups allow-same-origin');
-        frame.srcdoc = `<!doctype html><html lang="${lang}"><head><meta name="viewport" content="width=device-width, initial-scale=1"><script>window.addEventListener('error',function(event){var src=event.target&&event.target.src;if(src&&(src.indexOf('groot.mailerlite.com')!==-1||src.indexOf('google.com/recaptcha')!==-1))document.documentElement.dataset.nkProviderError='true';},true);</script><link rel="stylesheet" href="/assets/nokmali/local-fonts.css?v=1"><style>body{margin:0;background:transparent;color:#203744;font-family:Avenir,system-ui,sans-serif}input,button{font:inherit;min-height:44px}input{max-width:100%;box-sizing:border-box;border:0;border-bottom:1px solid #bbc9c2;border-radius:0;background:transparent;color:inherit;padding:10px 0}button{cursor:pointer;border:1px solid #3e6258;border-radius:24px;padding:10px 18px;background:#3e6258;color:#f7f6f0}:focus-visible{outline:2px solid #3e6258;outline-offset:3px}a{color:#3e6258}.ml-form-embedContainer .ml-form-embedWrapper.embedForm{max-width:100%!important;width:100%!important;background:transparent!important}.ml-form-embedContainer .ml-form-embedBody,.ml-form-embedContainer .ml-form-successBody{padding:0!important}.ml-form-embedContainer .ml-form-embedSubmit button{min-height:44px}</style></head><body>${html}</body></html>`;
+        // A real document URL is required by reCAPTCHA; srcdoc is rejected even on the live domain.
+        frame.src = url.href;
         frame.addEventListener('load', () => {
           if (current!==version || !this.isConnected) {frame.remove();return;}
           opening=false;
@@ -131,7 +132,7 @@
           status.textContent = '';
           const doc = frame.contentDocument;
           if (!doc) return;
-          if (doc.documentElement.dataset.nkProviderError === 'true') {
+          if (!doc.querySelector('form') || doc.documentElement.dataset.nkProviderError === 'true') {
             frame.remove();form.hidden=false;load.disabled=false;closeForm.hidden=true;
             status.textContent=en ? 'The signup service or spam check could not load. Check your connection or browser settings and try again.' : 'Der Anmeldedienst oder Spamschutz konnte nicht geladen werden. Prüfe deine Verbindung oder Browsereinstellungen und versuche es erneut.';
             return;

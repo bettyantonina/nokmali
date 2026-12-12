@@ -68,7 +68,7 @@ Do not repeat these completed steps. No test subscriber address is recorded here
 
 Only `/newsletter-test/index.html` and `/newsletter-test/form.html` were published from an isolated checkout of main in commits e1d58da and f8664f1. Existing production pages were unchanged. The page is unlinked and noindex; provider services load on opening the test form. No submission was made by the agent.
 
-Actual live browser checks found the CAPTCHA rejected `iframe.srcdoc` on nokmali.com as well as local previews. Serving the same native form in a same-origin `iframe.src` document at `/newsletter-test/form.html` displayed the normal checkbox without the invalid-domain error. The main review-branch signup component still uses srcdoc and MUST be changed to a real document URL before launch; mocked success tests did not detect this provider restriction. Do not claim the embedded production flow is verified until this correction and the owner's actual inbox-confirmation test are complete.
+Actual live browser checks found the CAPTCHA rejected `iframe.srcdoc` on nokmali.com as well as local previews. Serving the same native form in a same-origin `iframe.src` document at `/newsletter-test/form.html` displayed the normal checkbox without the invalid-domain error. At the diagnostic stage the review-branch component still used srcdoc; the correction is now implemented below. Mocked success tests did not detect this provider restriction. Do not claim the embedded production flow is verified until this correction and the owner's actual inbox-confirmation test are complete.
 
 Live diagnostic URL: https://nokmali.com/newsletter-test/?v=f8664f1 . Awaiting owner submission/confirmation result. Main now includes these isolated test commits; preserve them or remove deliberately when preparing the full release rather than force-pushing the older review history over main.
 
@@ -82,6 +82,15 @@ Live diagnostic URL: https://nokmali.com/newsletter-test/?v=f8664f1 . Awaiting o
 
 These are the owner’s chosen business criteria, not statutory deadlines or verified provider retention/backup settings. MailerLite contract and provider-side deletion details remain to be checked.
 
-The owner reports completing signup and inbox confirmation on the hosted test page and seeing the address in Subscribers. Active status was not explicitly reconfirmed in the latest reply. Earlier reply and unsubscribe tests remain complete. The final review-branch component still needs the real-document CAPTCHA correction before release.
+The owner reports completing signup and inbox confirmation on the hosted test page and seeing the address in Subscribers. Active status was not explicitly reconfirmed in the latest reply. Earlier reply and unsubscribe tests remain complete. The final component’s real-document CAPTCHA correction is recorded below.
 
 Latest account screenshots show Campaigns defaults for Track opens, E-commerce link tracking and Google Analytics tracking unchecked. This does not establish Built-in emails or Automations settings, nor all individual link-tracking defaults.
+
+
+## Confirmed account updates and final component correction
+
+Owner reports: MailerLite built-in and automation open tracking disabled and saved; PostHog event retention changed to 3 months; PostHog DPA status Signed. Screenshot shows Discard client IP data enabled. Session replay was switched off. Console-log capture remains configured on but disabled by the UI because session replay is off; do not describe the saved log toggle as off or ask the owner to re-enable replay. Provider transformations may use IP before discard. These are owner reports/screenshots, not administrator API verification.
+
+The newsletter now navigates the iframe to the reviewed same-origin form document instead of srcdoc. The form file supplies its own viewport, error detection, local fonts and layout overrides. Email prefill still uses DOM values only, after load; native submission, CAPTCHA and double opt-in are preserved. No newsletter send or automation was scheduled.
+
+MailerLite public DPA and Terms reviewed 11 December 2026: DPA effective with Terms acceptance (introduction and 16.7); Terms identify MailerLite Limited, Ireland for EEA account country/free plans or billing address. Section 9 addresses deletion after termination, with legal/backup exceptions; it does not establish automatic unconfirmed-subscriber cleanup. Sources: https://www.mailerlite.com/legal/data-processing-agreement and https://www.mailerlite.com/legal/terms-of-service . No separate acceptance button is indicated by these published terms.
