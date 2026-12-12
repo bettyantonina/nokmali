@@ -163,3 +163,14 @@ body:has(.stage:not([data-phase="deck"]))>.journal-on-start{display:none}
 .reading:has(.oracle-followup){row-gap:24px}
 .share-link-fallback{width:100%;min-height:44px;padding:8px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:inherit}
 @media(min-width:701px){.panel .actions .btn{font-size:13px;padding:10px 16px}}
+
+/* German follow-ups belong to the same scroll as the card message. */
+.panel>.reading-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-right:6px;scrollbar-gutter:stable}
+.panel .reading-scroll .text{flex:none;overflow:visible;padding-right:0}
+.reading-scroll:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+.reading-extras{margin-top:28px;min-width:0}
+.reading-extras .nk-newsletter{box-sizing:border-box;width:100%;padding:22px 16px;margin-top:24px}
+.reading-extras .nk-journal{grid-template-columns:76px minmax(0,1fr);gap:16px}
+.reading-extras .nk-journal h2,.reading-extras .nk-newsletter h2{font-size:25px}
+@media(max-width:700px),(max-height:480px){.panel>.reading-scroll{flex:none;overflow:visible;padding-right:0;scrollbar-gutter:auto}}
+@media(max-width:420px){.reading-extras .nk-journal{grid-template-columns:minmax(0,1fr)}}

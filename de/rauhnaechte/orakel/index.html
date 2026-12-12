@@ -11,9 +11,9 @@
   <link rel="alternate" hreflang="en" href="https://nokmali.com/rauhnaechte/oracle/">
   <link rel="canonical" href="https://nokmali.com/de/rauhnaechte/orakel/">
   <link rel="icon" href="../../../favicon.ico">
-  <link rel="stylesheet" href="./orakel.css?v=44">
+  <link rel="stylesheet" href="./orakel.css?v=10">
   <script src="./cards.js?v=27" defer></script>
-  <script src="./orakel.js?v=31" defer></script>
+  <script src="./orakel.js?v=10" defer></script>
   <script src="/de/rauhnaechte/journal-analytics.js?v=3" type="text/plain" data-nk-consent="analytics"></script>
   <link rel="stylesheet" href="/assets/nokmali/experience.css?v=6">
   <script src="/assets/nokmali/experience-config.js?v=7" defer></script>
@@ -54,18 +54,18 @@
 <article class="panel" id="panel" tabindex="-1">
 <p class="eyebrow">Deine Karte</p>
 <h2 id="rTitle"></h2>
+<div class="reading-scroll" id="reading-scroll" tabindex="0" aria-label="Kartenbotschaft und weitere Einladungen">
 <div class="text" id="rText" tabindex="0" aria-label="Beschreibung der Karte"></div>
 <div class="impulse" id="rImpulse"><p class="eyebrow" id="rLabel">Impuls</p><p id="rIntention"></p></div>
+<div class="reading-extras">
+<nokmali-journal id="oracle-journal" tabindex="-1"></nokmali-journal>
+<nokmali-newsletter source="oracle" id="oracle-newsletter" tabindex="-1"></nokmali-newsletter>
+</div>
+</div>
 <div class="actions"><button class="btn" id="again" type="button">Noch eine Karte ziehen ↻</button><button class="btn ghost" id="save-card" type="button" disabled>Bild herunterladen</button><button class="btn ghost" id="share-card" type="button">Karte teilen</button><a class="btn ghost" id="download-card" hidden>Bild herunterladen</a></div>
-<nav class="reading-invitations" aria-label="Weiter entdecken" hidden>
-<a href="#oracle-journal" data-oracle-invitation="journal" hidden>Das Journal entdecken <span aria-hidden="true">→</span></a>
-<a href="#oracle-newsletter" data-oracle-invitation="newsletter" hidden>Persönliche Briefe von Helene <span aria-hidden="true">→</span></a>
-</nav>
 <input class="share-link-fallback" id="share-link-fallback" type="url" readonly hidden aria-label="Orakel-Link zum Kopieren"><p class="save-status" id="save-status" role="status"></p></article>
 <div class="oracle-followup">
 <nokmali-card-interest></nokmali-card-interest>
-<nokmali-journal id="oracle-journal" tabindex="-1"></nokmali-journal>
-<nokmali-newsletter source="oracle" id="oracle-newsletter" tabindex="-1"></nokmali-newsletter>
 <p class="nk-return"><strong>Ein neuer Tag, eine neue Perspektive.</strong>Komm wieder, wann immer dir nach einem kleinen Impuls ist.</p>
 <footer class="oracle-footer"><span>© Nokmali</span><a href="/de/" data-nokmali-event="about_nokmali_clicked">Über Nokmali</a><a href="/de/datenschutz/">Datenschutz</a></footer>
 </div>

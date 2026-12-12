@@ -331,7 +331,7 @@
     slot.style.transition = rm ? "none" : "transform .8s cubic-bezier(.2,.8,.2,1)";
     slot.style.transform = "none";
     later(() => flip.classList.add("turned"), rm ? 0 : 380);
-    later(() => { $("cue").classList.add("show"); panel.classList.add("show"); panel.focus({ preventScroll: true }); $("rText").scrollTop = 0; }, rm ? 0 : 1050);
+    later(() => { $("cue").classList.add("show"); panel.classList.add("show"); panel.focus({ preventScroll: true }); ($("reading-scroll") || $("rText")).scrollTop = 0; }, rm ? 0 : 1050);
   }
 
   // ---------- reset ----------
