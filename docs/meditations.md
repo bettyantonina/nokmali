@@ -47,3 +47,8 @@ Exercise 02, **Über den Wolken**, uses `meditations/Meditation2 - 02:11:2026, 1
 ## Third recording
 
 Exercise 03, **Damals und Nun**, uses `meditations/Meditation3 - 03:11:2026, 11.54.mp3`. It is available from the collection and `/de/rauhnaechte/03/`, and starts only after a tap.
+
+
+## Fourth recording
+
+Exercise 04, **Der Raum der verborgenen Seiten**, uses `meditations/Meditation4 - 16:12:2026, 21.56.mp3`. It is available from the collection and `/de/rauhnaechte/04/`, and starts only after a tap.
