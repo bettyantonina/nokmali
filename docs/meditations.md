@@ -52,3 +52,8 @@ Exercise 03, **Damals und Nun**, uses `meditations/Meditation3 - 03:11:2026, 11.
 ## Fourth recording
 
 Exercise 04, **Der Raum der verborgenen Seiten**, uses `meditations/Meditation4 - 16:12:2026, 21.56.mp3`. It is available from the collection and `/de/rauhnaechte/04/`, and starts only after a tap.
+
+
+## Fifth recording
+
+Exercise 05, **Garten der Verbindungen**, uses `meditations/meditation5 - 17:12:2026, 14.50.mp3`. It is available from the collection and `/de/rauhnaechte/05/`, and starts only after a tap.
