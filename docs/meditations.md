@@ -57,3 +57,8 @@ Exercise 04, **Der Raum der verborgenen Seiten**, uses `meditations/Meditation4 
 ## Fifth recording
 
 Exercise 05, **Garten der Verbindungen**, uses `meditations/meditation5 - 17:12:2026, 14.50.mp3`. It is available from the collection and `/de/rauhnaechte/05/`, and starts only after a tap.
+
+
+## Sixth recording
+
+Exercise 06, **Mein Weg bis hierher**, uses `meditations/meditation6 - 29:12:2026, 17.06.mp3` (approximately 8 minutes 33 seconds). It is available from the collection and `/de/rauhnaechte/06/`, and starts only after a tap.
