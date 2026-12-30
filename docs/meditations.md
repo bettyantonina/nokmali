@@ -62,3 +62,8 @@ Exercise 05, **Garten der Verbindungen**, uses `meditations/meditation5 - 17:12:
 ## Sixth recording
 
 Exercise 06, **Mein Weg bis hierher**, uses `meditations/meditation6 - 29:12:2026, 17.06.mp3` (approximately 8 minutes 33 seconds). It is available from the collection and `/de/rauhnaechte/06/`, and starts only after a tap.
+
+
+## Seventh recording
+
+Exercise 07, **Bühne des Lebens**, uses `meditations/meditation7 - 30:12:2026, 12.06.mp3`. It is available from the collection and `/de/rauhnaechte/07/`, and starts only after a tap.
