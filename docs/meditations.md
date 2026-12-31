@@ -67,3 +67,8 @@ Exercise 06, **Mein Weg bis hierher**, uses `meditations/meditation6 - 29:12:202
 ## Seventh recording
 
 Exercise 07, **Bühne des Lebens**, uses `meditations/meditation7 - 30:12:2026, 12.06.mp3`. It is available from the collection and `/de/rauhnaechte/07/`, and starts only after a tap.
+
+
+## Eighth recording
+
+Exercise 08, **Begegnung am Fluss**, uses `meditations/meditation8 - 31:12:2026, 16.18.mp3`. It is available from the collection and `/de/rauhnaechte/08/`, and starts only after a tap.
