@@ -77,3 +77,8 @@ Exercise 08, **Begegnung am Fluss**, uses `meditations/meditation8 - 31:12:2026,
 ## Ninth recording
 
 Exercise 09, **Wohin ich mich streue**, uses `meditations/meditation9 - 01:01:2027, 19.49.mp3` (7 minutes 26 seconds). It is available from the collection and `/de/rauhnaechte/09/`, and starts only after a tap.
+
+
+## Tenth recording
+
+Exercise 10, **Lichtung der Klarheit**, uses `meditations/meditation10final - 02:01:2027, 19.18.mp3` (8 minutes 18 seconds). It is available from the collection and `/de/rauhnaechte/10/`, and starts only after a tap.
